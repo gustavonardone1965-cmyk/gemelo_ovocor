@@ -208,9 +208,10 @@ textarea{width:100%;min-height:120px;background:#FFFFFF;color:var(--ink);border:
 <section class="view" id="v-ideal">
  <h2>Layout optimizado (alternativa 2 · QAP) para la quebradora nueva y los tres productos</h2>
  <p class="note">Plano a escala de la nave actual (medidas del plano 1:100) con el mismo gemelo corriendo adentro: tanques que se llenan, camiones y flujos que se encienden cuando hay movimiento. Se parte del edificio existente y se reordena según las reglas de las plantas de ovoproductos de referencia: un solo sentido de sucio a limpio, quebrado, crudo y pasteurizado en salas separadas, y camiones de materia prima y de producto por frentes distintos. Orientaciones según el plano (arriba = norte, a confirmar).</p>
- <div class="presets"><span>Ver:</span><button data-lay="opt" class="on">Alternativa 2 (QAP)</button><button data-lay="slp">Alternativa 1 (SLP)</button><button data-lay="ide">Layout ideal (diseño manual)</button><button data-lay="ini">Layout inicial (hoy) con la quebradora nueva</button></div>
+ <div class="presets"><span>Ver:</span><button data-lay="opt" class="on">Alternativa 2 (QAP)</button><button data-lay="slp">Alternativa 1 (SLP)</button><button data-lay="fq">Alternativa 3 (QAP sin paredes)</button><button data-lay="fs">Alternativa 4 (SLP sin paredes)</button><button data-lay="ide">Layout ideal (diseño manual)</button><button data-lay="ini">Layout inicial (hoy) con la quebradora nueva</button></div>
  <div class="presets"><span>Escenario:</span><button data-pre="A">F1 · pasteurizador actual</button><button data-pre="B">F2 · pasteurizador 2.500 L/h</button><button data-pre="C">F3 · 2.º turno</button><button data-pre="D">F4 · 50 % clara cruda</button></div>
  <div class="legend" id="layLg"></div>
+ <div class="legend"><label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="wallChk" checked style="width:18px;height:18px">Mostrar obra de paredes</label><span><i style="background:none;border-top:3px dashed #D93025;height:0;width:28px;display:inline-block"></i> pared a demoler</span><span><i style="background:#0B3D91;height:4px;width:28px;display:inline-block"></i> pared nueva</span><span id="obraTxt" class="note"></span></div>
  <div class="hmi"><div class="pid" id="plan"></div><aside class="face" id="planFace"></aside></div>
  <div class="band" id="cmp3band"><h3>Comparación de los tres layouts con los valores actuales</h3><p class="note">Los tres sobre la quebradora nueva, con el flujo que está corriendo en el gemelo. Se recalcula cuando cambia el flujo, un parámetro, la base de diseño o la matriz de relaciones. Elegí arriba qué layout ver: el plano animado y todos los indicadores de la pestaña pasan a ese layout.</p><div class="scroll"><table id="tCmp3"></table></div><div class="find" id="cmp3Txt" style="margin-top:10px"></div></div>
  <h2 style="margin-top:26px" id="optimo">Layout optimizado para la quebradora nueva con ampliación</h2>
@@ -222,9 +223,12 @@ textarea{width:100%;min-height:120px;background:#FFFFFF;color:var(--ink);border:
    <tbody>
     <tr><td><b>Alternativa 1</b></td><td><b>SLP · Planeamiento sistemático de la distribución</b> (Richard Muther, 1961)</td><td>1) Matriz de relaciones entre las 10 áreas con códigos A, E, I, O, U, X y su motivo. 2) Diagrama de relaciones. 3) Superficie que necesita cada área según los flujos y tanques de diseño. 4) Ubicación de las áreas en los módulos del edificio.</td><td>Entre las asignaciones factibles, la de mayor puntaje de adyacencia: suma de los pares que comparten pared, con A = 4, E = 3, I = 2, O = 1, U = 0 y X = −4.</td></tr>
     <tr><td><b>Alternativa 2</b></td><td><b>QAP · Problema de asignación cuadrática</b> (Koopmans y Beckmann, 1957), resuelto por <b>enumeración exhaustiva con poda</b> (búsqueda en profundidad tipo ramificación y acotamiento)</td><td>Recorre todas las formas de asignar las 10 áreas a los 13 módulos del edificio (cada área puede ocupar hasta 3 módulos contiguos) y descarta en el camino las que violan una restricción. Calcula el costo de cada asignación factible.</td><td>Orden lexicográfico: 1.º zona de alta higiene contigua; 2.º más relaciones A con pared compartida; 3.º menor momento de transporte = Σ kg por día × distancia rectilínea entre centros de área (más la distancia a cada camión).</td></tr>
+    <tr><td><b>Alternativa 3</b></td><td><b>QAP sin paredes</b>: distribución por bandas con curva de llenado (familia MCRAFT / BLOCPLAN) y <b>recocido simulado</b></td><td>Ignora las paredes actuales: la nave se divide en bandas paralelas (anchos iguales, sobre muros existentes o calculados para que entren las áreas que necesitan fachada) y las áreas se ubican en secuencia por un recorrido en serpentina; cada una toma el largo que pide su superficie. El recocido simulado prueba cientos de miles de secuencias. Si las áreas no entran, amplía la nave hacia el lado elegido (o prueba los cuatro).</td><td>Igual que la alternativa 2 (higiene → relaciones A → momento de transporte), sin la restricción de los muros. Las paredes salen del resultado: el gemelo mide cuántos metros hay que demoler y cuántos levantar.</td></tr>
+    <tr><td><b>Alternativa 4</b></td><td><b>SLP sin paredes</b>: el mismo método de bandas y recocido simulado</td><td>Mismas bandas y recorrido que la alternativa 3.</td><td>Igual que la alternativa 1 (higiene → mayor puntaje de cercanías), sin la restricción de los muros.</td></tr>
    </tbody></table></div>
   <p class="note" style="margin-top:8px"><b>Restricciones duras (excluyen alternativas):</b> superficie mínima de cada área; fachada exterior para depósito, cáscara y maples (patio este) y para cámara e insumos (frente norte u oeste); las relaciones X no pueden compartir pared; la cámara 2 °C queda en su lugar si así se indica. Las relaciones A y la zona de alta higiene pueden pasar de prioridad a obligatorias en la base de diseño.</p>
-  <p class="note"><b>Por qué no una heurística:</b> métodos como CRAFT mejoran un layout inicial intercambiando áreas y pueden quedar en un óptimo local. Acá el problema es chico (10 áreas, 13 módulos), así que se evalúan todas las alternativas factibles y el resultado es el óptimo exacto <i>dentro de este modelo</i>: módulos fijos del edificio actual, distancias entre centros y los datos cargados.</p>
+  <p class="note"><b>Alternativas 3 y 4 (sin paredes):</b> mantienen las restricciones duras de arriba, más un ancho mínimo útil (3 m en salas de proceso, 2,4 m en cáscara, maples e insumos, 1,8 m en el filtro), la sala de quebrado con lugar para la OptiBreaker y su circulación, y el filtro sanitario al sur o pegado a las oficinas, que se mantienen. Como el espacio es continuo, no se puede enumerar todo: el recocido simulado es una heurística y su resultado es muy bueno pero no garantiza el óptimo exacto. Las paredes «de hoy» se toman de los límites de los módulos del plano: confirmar en obra cuáles son muros.</p>
+  <p class="note"><b>Por qué no una heurística (alternativas 1 y 2):</b> métodos como CRAFT mejoran un layout inicial intercambiando áreas y pueden quedar en un óptimo local. Acá el problema es chico (10 áreas, 13 módulos), así que se evalúan todas las alternativas factibles y el resultado es el óptimo exacto <i>dentro de este modelo</i>: módulos fijos del edificio actual, distancias entre centros y los datos cargados.</p>
   <p class="note"><b>Datos de entrada:</b> flujos diarios simulados por el gemelo para la quebradora nueva, con la pasteurizadora y los tanques de la base de diseño. <b>Última corrida:</b> <span id="mtAlgRun">—</span></p>
  </div>
 
@@ -241,6 +245,7 @@ textarea{width:100%;min-height:120px;background:#FFFFFF;color:var(--ink);border:
   <div class="scroll"><table id="mtRel"></table></div>
   <div class="grid2" style="margin-top:12px"><div><h3>Relaciones que mandan</h3><div class="scroll"><table class="stack" id="mtWhy"></table></div></div>
   <div><h3>Diagrama de relaciones</h3><div class="pid" style="padding:6px" id="mtSlp"></div><div class="legend"><span><i style="background:#D93025;height:4px"></i>A</span><span><i style="background:#E67300;height:3px"></i>E</span><span><i style="background:#1B8E3A;height:2px"></i>I</span><span><i style="background:#1565C0;height:1px"></i>O</span><span><i style="background:none;border-top:2px dashed #1C2731;height:0"></i>X</span><span>Círculos proporcionales a la superficie, ubicados donde quedan en la mejor alternativa</span></div></div></div></div>
+ <div class="band"><h3>Alternativas 3 y 4 · Layout sin paredes</h3><div id="mtFree"></div></div>
  <div class="grid2"><div class="band"><h3>Módulos del edificio</h3><div class="scroll"><table id="mtBl"></table></div></div><div class="band"><h3>Flujos usados en el cálculo</h3><div class="scroll"><table id="mtFl"></table></div><p class="note">Cantidades simuladas con la pasteurizadora de diseño. Maples: sólo se cuenta la tara de 20 kg por pallet; el peso de los cajones vacíos no está informado. Insumos de envase: sin dato de peso; su cercanía a envasado la impone la relación A.</p></div></div>
 
  <div class="band"><h3>Prueba de que el layout ideal es mejor: indicadores de flujo</h3>
@@ -454,6 +459,9 @@ P('aMap','Método de layout','Futuro','Superficie de maples y no conforme',14,'m
 P('nivRack','Método de layout','Futuro','Niveles de rack en el depósito de huevo',2,'niveles','S','Verificar altura libre y carga de piso'),
 P('exigA','Método de layout','Futuro','Relaciones A (deben compartir pared)',0,'','S','Prioridad: se ordena primero por cantidad de A cumplidas. Obligatoria: descarta toda alternativa que no cumpla alguna A',{opts:[[0,'Prioridad en el orden'],[1,'Obligatoria']]}),
 P('exigH','Método de layout','Futuro','Zona de alta higiene contigua (pasteurización, tanques terminados y envasado)',0,'','S','Prioridad: va primero en el orden. Obligatoria: descarta las alternativas con la zona partida',{opts:[[0,'Prioridad en el orden'],[1,'Obligatoria']]}),
+P('aFil','Método de layout','Futuro','Filtro sanitario y circulación de personal (alternativas sin paredes)',30.9,'m²','D','Superficie del filtro sanitario actual en el plano (2,10 × 14,70 m)',{step:.1}),
+P('ampLado','Método de layout','Futuro','Lado para ampliar la nave si no alcanza la superficie (alternativas sin paredes)','auto','','S','Disponibilidad de terreno sin dato: con «El algoritmo elige» se prueban los cuatro lados',{opts:[['auto','El algoritmo elige'],['N','Norte'],['S','Sur'],['E','Este'],['O','Oeste']]}),
+P('ampExtra','Método de layout','Futuro','Superficie adicional a reservar para crecer (alternativas sin paredes)',0,'m²','S','Con 0 sólo se amplía si las áreas no entran en la nave'),
 P('fixCam','Método de layout','Futuro','Mantener la cámara 2 °C donde está (tiene el frío instalado)',1,'','S','Mover la cámara obliga a rehacer aislamiento y equipo de frío; con No, el cálculo la puede reubicar',{opts:[[1,'Sí'],[0,'No']]}),
 P('dPipe','Layout','Ambos','Diámetro interno de la cañería de producto',48,'mm','S','Caño sanitario de 2 pulgadas; confirmar en planta'),
 P('cobObj','Layout','Ambos','Cobertura objetivo de huevo en depósito',2,'días','S','Política de stock a definir',{step:.5})
@@ -1137,7 +1145,7 @@ function params(){
  $$('#tPar [data-v]').forEach(e=>e.addEventListener('change',()=>{const p=PAR.find(x=>x.id===e.dataset.v);VALD[p.id]=e.checked;logAdd(`${p.l}: ${e.checked?'marcado como validado en planta':'vuelve a pendiente'}`);save();params.done=false;params();}));
 }
 $('#bExp').onclick=async()=>{const j=JSON.stringify({version:2,fecha:new Date().toISOString().slice(0,10),valores:Object.fromEntries(PAR.map(p=>[p.id,p.v])),grabado:SAVED,relaciones:RELOV,amfe:AMFE,validados:PAR.filter(p=>VALD[p.id]).map(p=>p.id),recorridos:LENOV,bitacora:LOG},null,1);$('#io').value=j;try{await navigator.clipboard.writeText(j);$('#ioMsg').textContent='JSON generado y copiado. Guardalo en un archivo de texto.';}catch(e){$('#ioMsg').textContent='JSON generado abajo: copialo a mano.';}};
-$('#bImp').onclick=()=>{try{const j=JSON.parse($('#io').value);let n=0;PAR.forEach(p=>{const v=(j.valores||{})[p.id];if(v===undefined)return;if(p.opts){if(p.opts.some(o=>String(o[0])===String(v))){p.v=typeof p.d==='string'?String(v):+v;n++;}}else if(Number.isFinite(+v)){p.v=+v;n++;}});VALD={};(Array.isArray(j.validados)?j.validados:[]).forEach(id=>{if(PAR.some(p=>p.id===id))VALD[id]=true;});LENOV={ini:{},ide:{},opt:{},slp:{}};['ini','ide','opt','slp'].forEach(md=>Object.entries((j.recorridos||{})[md]||{}).forEach(([id,v])=>{if((LAY[md]||LAY.ide).flows.some(x=>x.id===id)&&Number.isFinite(+v)&&+v>=0)LENOV[md][id]=+v;}));RELOV={};Object.entries(j.relaciones||{}).forEach(([k,v])=>{if(/^[a-z]{3}\|[a-z]{3}$/.test(k)&&/^[AEIOUX]$/.test(v))RELOV[k]=v;});{const am=amClean(j.amfe);if(am&&am.length)AMFE=am;}if(Array.isArray(j.bitacora))LOG=j.bitacora.filter(x=>typeof x==='string').slice(0,200);logAdd(`Se cargó una versión de datos (${n} parámetros)`);save();params.done=false;recompute();$('#ioMsg').textContent=`Cargados ${n} parámetros.`;}catch(e){$('#ioMsg').textContent='El texto pegado no es un JSON válido de este gemelo.';}};
+$('#bImp').onclick=()=>{try{const j=JSON.parse($('#io').value);let n=0;PAR.forEach(p=>{const v=(j.valores||{})[p.id];if(v===undefined)return;if(p.opts){if(p.opts.some(o=>String(o[0])===String(v))){p.v=typeof p.d==='string'?String(v):+v;n++;}}else if(Number.isFinite(+v)){p.v=+v;n++;}});VALD={};(Array.isArray(j.validados)?j.validados:[]).forEach(id=>{if(PAR.some(p=>p.id===id))VALD[id]=true;});LENOV={ini:{},ide:{},opt:{},slp:{},fq:{},fs:{}};['ini','ide','opt','slp','fq','fs'].forEach(md=>Object.entries((j.recorridos||{})[md]||{}).forEach(([id,v])=>{if((LAY[md]||LAY.ide).flows.some(x=>x.id===id)&&Number.isFinite(+v)&&+v>=0)LENOV[md][id]=+v;}));RELOV={};Object.entries(j.relaciones||{}).forEach(([k,v])=>{if(/^[a-z]{3}\|[a-z]{3}$/.test(k)&&/^[AEIOUX]$/.test(v))RELOV[k]=v;});{const am=amClean(j.amfe);if(am&&am.length)AMFE=am;}if(Array.isArray(j.bitacora))LOG=j.bitacora.filter(x=>typeof x==='string').slice(0,200);logAdd(`Se cargó una versión de datos (${n} parámetros)`);save();params.done=false;recompute();$('#ioMsg').textContent=`Cargados ${n} parámetros.`;}catch(e){$('#ioMsg').textContent='El texto pegado no es un JSON válido de este gemelo.';}};
 $('#bReset').onclick=()=>{PAR.forEach(p=>p.v=p.d);save();params.done=false;recompute();};
 $('#bCsv').onclick=async()=>{const csv=['id;parametro;escenario;valor;unidad;estado;fuente',...PAR.map(p=>[p.id,p.l,p.sc,p.v,p.u,ST[p.s][0],p.src].join(';'))].join('\n');try{await navigator.clipboard.writeText(csv);$('#csvMsg').textContent='Copiado al portapapeles.';}catch(e){$('#csvMsg').textContent='El navegador no permitió copiar.';}};
 const PRE={A:{f_past:1000,f_hP:7,f_crudoC:0,f_crudoY:0},B:{f_past:2500,f_hP:7,f_crudoC:0,f_crudoY:0},C:{f_past:1000,f_hP:14,f_crudoC:0,f_crudoY:0},D:{f_past:1000,f_hP:7,f_crudoC:50,f_crudoY:0}};
@@ -1209,9 +1217,12 @@ function crosses(L){const fl=L.flows.filter(f=>FT[f.k][2]&&!f.tbc),out=[];for(le
 function buildPlan(){
  const L=LAY[layMode]||LAY.ide,c=RF.c,P=p=>p.map(q=>(q[0]*K).toFixed(1)+','+(q[1]*K).toFixed(1)).join(' ');
  if(!$('#layLg').innerHTML)$('#layLg').innerHTML=Object.entries(FT).map(([k,v])=>`<label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px"><input type="checkbox" checked data-lyr="${k}" style="accent-color:${v[0]};width:18px;height:18px"><svg width="44" height="10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${v[0]}" stroke-width="${FW[v[3]]+1}" stroke-linecap="round" ${FDASH[v[3]]?`stroke-dasharray="${FDASH[v[3]]}"`:''}/></svg>${v[1]}</label>`).join('');
- let s=`<svg viewBox="-100 -90 400 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de planta con flujos"><rect x="-100" y="-90" width="400" height="352" fill="#E6EBEE"/>`;
+ const VB=L.vb||[-100,-90,400,352];let s=`<svg viewBox="${VB.join(' ')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de planta con flujos"><rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" fill="#E6EBEE"/>`;
+ if(L.env)s+=`<rect x="0" y="0" width="${19.7*K}" height="${24.45*K}" fill="none" stroke="#7A8792" stroke-width="1" stroke-dasharray="6 4"/>`;
  L.yard.forEach(y=>{s+=`<text class="yard" x="${y[0]*K}" y="${y[1]*K}" ${y[3]?`transform="rotate(-90 ${y[0]*K} ${y[1]*K})"`:''}>${y[2]}</text>`;});
  L.rooms.forEach(r=>{s+=`<polygon class="rm${r.new?' new':''}" points="${P(r.p)}" fill="${ZC[r.z][0]}"/>`;});
+ if(L.obra&&$('#wallChk')&&$('#wallChk').checked){L.obra.dem.forEach(w=>{s+=`<line x1="${w[0]*K}" y1="${w[1]*K}" x2="${w[2]*K}" y2="${w[3]*K}" stroke="#D93025" stroke-width="2.4" stroke-dasharray="4 3"/>`;});L.obra.neu.forEach(w=>{s+=`<line x1="${w[0]*K}" y1="${w[1]*K}" x2="${w[2]*K}" y2="${w[3]*K}" stroke="#0B3D91" stroke-width="3.2"/>`;});}
+ {const o=L.obra,e=$('#obraTxt');if(e)e.textContent=o?`Obra: ${fmt(o.demM,1)} m de pared a demoler · ${fmt(o.neuM,1)} m de pared nueva${o.ampM2?` · ampliación ${fmt(o.ampM2)} m²`:''}`:'Este layout no tiene medición de obra';}
  L.trucks.forEach(t=>{const [x,y,w,h]=t.p.map(v=>v*K);s+=`<rect class="ptr" id="pt-${t.id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><text class="ptx s" ${t.hz?'':`transform="rotate(-90 ${x+w/2} ${y+h/2})"`} x="${x+w/2}" y="${y+h/2+1.6}">${t.l}</text>`;});
  L.eq.forEach(e=>{s+=`<rect class="peq" ${e.res?'style="fill:none;stroke-dasharray:3 2;stroke:#1A9E55"':''} x="${e.x*K}" y="${e.y*K}" width="${e.w*K}" height="${e.h*K}" rx="1"/>`;});
  L.flows.forEach(f=>{const col=f.s?FTC[f.s]:FT[f.k][0],d='M'+f.d.map(q=>q[0]*K+' '+q[1]*K).join('L'),a=f.d[f.d.length-2],b=f.d[f.d.length-1],an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
@@ -1274,9 +1285,9 @@ function scoreView(){
 function layTables(){
  scoreView();cmp3();
  const lk=LK(),I=LAY.ini,D=LAY[lk],cF=RF.c,X=asgOf(lk),KK=keyOfL(lk),LN=LNAME[lk],INF=D.info||{fronts:'',nFront:1,vw:'N',ins:'N'},g=(L,id)=>{const f=L.flows.find(x=>x.id===id);return f?flen(f.d):0;};
- const nm=d=>X[d].bl.map(b=>BL[b].n.toLowerCase()).join(' + '),adj=(a,b)=>!!(X[a].adj&X[b].m),xi=crosses(I),xd=crosses(D),posF=Math.ceil(RF.k.palDia*V('cobObj')+cF.camMP);
- const free=X?BL.filter(b=>!DP.some(d=>X[d.id].m&(1<<b.i))):[];
- const freeTx=free.length?`Quedan libres ${free.map(b=>b.n.toLowerCase()+' ('+fmt(b.a)+' m²)').join(', ')}`:'Sin módulos libres: crecer exige ampliar la nave';
+ const MBX=X&&X.__BL?X.__BL:BL,nm=d=>X[d].bl.map(b=>MBX[b].n.toLowerCase()).join(' + '),adj=(a,b)=>!!(X[a].adj&X[b].m),xi=crosses(I),xd=crosses(D),posF=Math.ceil(RF.k.palDia*V('cobObj')+cF.camMP);
+ const free=X&&!X.__free?BL.filter(b=>!DP.some(d=>X[d.id].m&(1<<b.i))):[];
+ const freeTx=X&&X.__free?(X.__resA?`Quedan ${fmt(X.__resA)} m² de reserva sin paredes para crecer`:'Sin reserva: las áreas ocupan toda la superficie disponible'):free.length?`Quedan libres ${free.map(b=>b.n.toLowerCase()+' ('+fmt(b.a)+' m²)').join(', ')}`:'Sin módulos libres: crecer exige ampliar la nave';
  if(!X){['#tLayCmp','#tMoves','#tTanks','#tPrin'].forEach(id=>$(id).innerHTML='<tbody><tr><td>No hay asignación factible con la base de diseño cargada. Revisá superficies o pasá alguna regla a prioridad.</td></tr></tbody>');$('#tankFit').innerHTML='';$('#layVal').innerHTML='';return;}
  dimRender(lk);
  const rows=[
@@ -1292,7 +1303,7 @@ function layTables(){
   ['Crecimiento','Sin reserva definida',freeTx]];
  $('#tLayCmp').innerHTML='<thead><tr><th>Indicador</th><th>Layout inicial</th><th>'+LN+'</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="color:var(--fut)">${r[2]}</td></tr>`).join('')+'</tbody>';
  const OB={dep:['Racks de '+fmt(V('nivRack'))+' niveles cargados desde la playa este y retirados del lado de la quebradora (FIFO físico)','Carga admisible del piso y altura libre'],que:['Instalar cargador y OptiBreaker en línea; desagües, aire comprimido y salida de cáscara','Plano de implantación y servicios de la máquina'],cru:['Sala cerrada con piso sanitario; tanques crudos, blend, filtros y enfriadores; cañerías a quebradora y pasteurizador','Volumen final de tanques según mix comercial'],pas:['Pasteurizadora con vapor, agua helada y CIP; desvío de flujo del PCC','Cotización y dimensiones de la pasteurizadora nueva'],tkp:['Tanques terminados con línea a cisterna y a envasado','Inventario de tanques actuales que se reutilizan'],env:['Envasadora con pasa-insumos desde la sala de insumos','Formatos y volúmenes por producto'],cam:['Cámara con puerta al frente '+(INF.vw==='N'?'norte':'oeste')+' para el reparto','Capacidad de frío y aislamiento si se mueve'],ins:['Estanterías y acceso desde el frente '+(INF.ins==='N'?'norte':'oeste'),'Volumen de insumos en stock'],cas:['Centrífuga y tolva con salida directa al patio este','Kg/día reales y destino (descarte o harina)'],map:['Sector delimitado para maples y no conforme con salida al este','Homologación de cajones y cantidad en circulación']};
- const mv=DP.map(d=>{const same=HOYM[d.id].length&&X[d.id].bl.length===HOYM[d.id].length&&X[d.id].bl.every(b=>HOYM[d.id].includes(b));return [d.n,HOYT[d.id],nm(d.id)+` (${fmt(X[d.id].a)} m²)`,same?'Se mantiene; '+OB[d.id][0].charAt(0).toLowerCase()+OB[d.id][0].slice(1):OB[d.id][0],OB[d.id][1],same];});
+ const mv=DP.map(d=>{const same=!X.__free&&HOYM[d.id].length&&X[d.id].bl.length===HOYM[d.id].length&&X[d.id].bl.every(b=>HOYM[d.id].includes(b));return [d.n,HOYT[d.id],nm(d.id)+` (${fmt(X[d.id].a)} m²)`,same?'Se mantiene; '+OB[d.id][0].charAt(0).toLowerCase()+OB[d.id][0].slice(1):OB[d.id][0],OB[d.id][1],same];});
  mv.push(['Filtro sanitario','Un paso común','Dos salidas: zona limpia y quebrado','Puertas separadas; el personal de quebrado no atraviesa alta higiene','Dotación por turno y vestuarios',false],['Aire y desagües','Sin dato','Cascada de presiones','Presión mayor en alta higiene que en crudos, quebrado y recepción; desagües de limpio a sucio','Relevamiento de ventilación y pendientes',false]);
  $('#tMoves').innerHTML='<thead><tr><th>Área</th><th>Hoy</th><th>'+LN+'</th><th>Obra</th><th>Dato que falta</th></tr></thead><tbody>'+mv.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="color:var(--fut)">${r[2]}</td><td>${r[5]?'<span class="chip d">se mantiene</span> ':''}${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('')+'</tbody>';
  const act=cF.S.filter(s=>cF.q[s]>0),tk=[],why1=adj('cru','que')?'Pared compartida con quebrado: línea de crudo mínima y enfriado inmediato':'No comparte pared con quebrado: la línea de crudo cruza otra sala',why2=adj('tkp','pas')?'Pared compartida con pasteurización; línea directa a cisterna y envasado':'No comparte pared con pasteurización';
@@ -1324,8 +1335,9 @@ function layTables(){
   ['w','Costo de obra','Comparar esta alternativa con una de mínima inversión dentro de la evaluación económico-financiera.']];
  $('#layVal').innerHTML=vl.map(x=>`<div class="fnd ${x[0]}"><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
 }
-$('#bLenReset').onclick=()=>{LENOV={ini:{},ide:{},opt:{},slp:{},sig:LENOV.sig||{}};logAdd('Recorridos: se vuelve a las medidas del plano');save();scoreView();params();};
+$('#bLenReset').onclick=()=>{LENOV={ini:{},ide:{},opt:{},slp:{},fq:{},fs:{},sig:LENOV.sig||{}};logAdd('Recorridos: se vuelve a las medidas del plano');save();scoreView();params();};
 $$('[data-lay]').forEach(b=>b.onclick=()=>{layMode=b.dataset.lay;if(layMode!=='ini')lastSel=layMode;$$('[data-lay]').forEach(x=>x.classList.toggle('on',x===b));buildPlan();layTables();frame.dirty=true;});
+$('#wallChk').addEventListener('change',()=>{buildPlan();frame.dirty=true;});
 $('#layLg').addEventListener('change',e=>{const k=e.target.dataset.lyr;if(!k)return;hidL[k]=!e.target.checked;$$('#plan .lyr-'+k).forEach(x=>x.style.display=hidL[k]?'none':'');});
 
 /* ===== INFORME DE BALANCE DE MASA (pestaña + PDF) ===== */
@@ -1478,14 +1490,14 @@ const DP=[{id:'dep',n:'Depósito de huevo',s:'Depósito',z:'s',fac:'E'},{id:'que
 const qNeed=()=>{const sv=V('qServ');return {L:(V('qL')+V('qEnd'))/1000+2*sv,W:Math.max(V('qWo')/1000,V('qW')/1000+2*sv),fp:V('qL')*V('qW')/1e6};};
 function qFit(A){
  if(!A||!A.que)return {ok:false,L:0,W:0,free:0,rect:'sin asignación'};
- const b=A.que.bl.map(i=>BL[i]);if(!b.length)return {ok:false,L:0,W:0,free:0,rect:'sin módulos'};
+ const b=A.que.bl.map(i=>(A.__BL||BL)[i]);if(!b.length)return {ok:false,L:0,W:0,free:0,rect:'sin módulos'};
  const x0=Math.min(...b.map(q=>q.x)),y0=Math.min(...b.map(q=>q.y)),x1=Math.max(...b.map(q=>q.x+q.w)),y1=Math.max(...b.map(q=>q.y+q.h)),ar=b.reduce((t,q)=>t+q.a,0);
  let w,h,rect;if(Math.abs(ar-(x1-x0)*(y1-y0))<.5){w=x1-x0;h=y1-y0;rect=b.map(q=>q.n.toLowerCase()).join(' + ');}else{const B=b.slice().sort((p,q)=>q.a-p.a)[0];w=B.w;h=B.h;rect=B.n.toLowerCase()+' (el bloque no es rectangular: se toma el módulo mayor)';}
  const L=Math.max(w,h),W=Math.min(w,h),n=qNeed(),ok=L>=n.L-1e-6&&W>=n.W-1e-6;
  return {ok,L,W,free:Math.max(0,L-n.L),sideW:Math.max(0,W-n.W),rect,area:ar};
 }
 const qFitK=k=>qFit(k==='ini'?{que:{bl:HOYM.que}}:asgOf(k));
-const REL0={'dep|que':'A1','dep|map':'I1','dep|cas':'O5','dep|pas':'X2','dep|tkp':'X2','dep|env':'X2','dep|cam':'X2','que|cru':'A1','que|cas':'A1','que|map':'E1','que|pas':'O3','cru|pas':'A1','cru|tkp':'O4','pas|tkp':'A1','pas|env':'I4','tkp|env':'E1','env|cam':'A1','env|ins':'A1','cam|ins':'O3','cas|map':'I5','cas|pas':'X2','cas|tkp':'X2','cas|env':'X2','map|pas':'X2','map|tkp':'X2','map|env':'X2'};
+const REL0={'fil|pas':'A3','fil|env':'E3','fil|que':'E3','fil|tkp':'I3','fil|cas':'X2','fil|map':'X2','dep|que':'A1','dep|map':'I1','dep|cas':'O5','dep|pas':'X2','dep|tkp':'X2','dep|env':'X2','dep|cam':'X2','que|cru':'A1','que|cas':'A1','que|map':'E1','que|pas':'O3','cru|pas':'A1','cru|tkp':'O4','pas|tkp':'A1','pas|env':'I4','tkp|env':'E1','env|cam':'A1','env|ins':'A1','cam|ins':'O3','cas|map':'I5','cas|pas':'X2','cas|tkp':'X2','cas|env':'X2','map|pas':'X2','map|tkp':'X2','map|env':'X2'};
 const RZN={1:'Flujo de material',2:'Higiene: riesgo de contaminación',3:'Personal o supervisión compartidos',4:'Servicios compartidos (CIP, frío)',5:'Mismo patio de camiones'},RCOL={A:'#D93025',E:'#E67300',I:'#1B8E3A',O:'#1565C0',U:'#B4BEC7',X:'#1C2731'},RW={A:4,E:3,I:2,O:1,U:0,X:-4};
 const PROPB={ins:[0],env:[1],cam:[2],pas:[3],cru:[4],que:[5,9],cas:[6],tkp:[7],map:[10],dep:[11,12]};
 let RELOV={},RX=null;try{const m=JSON.parse(localStorage.getItem(KEY+'_meta')||'{}');if(m.r&&typeof m.r==='object')Object.entries(m.r).forEach(([k,v])=>{if(/^[a-z]{3}\|[a-z]{3}$/.test(k)&&/^[AEIOUX]$/.test(v))RELOV[k]=v;});}catch(e){}
@@ -1528,14 +1540,14 @@ function slpSvg(A,req){
  DP.forEach(d=>{const a=A[d.id],rr=Math.max(7,Math.sqrt(req[d.id])*1.5);s+=`<circle cx="${a.cx*K}" cy="${a.cy*K}" r="${rr}" fill="${ZC[d.z][0]}" stroke="#3A4651"/><text class="ptx s" x="${a.cx*K}" y="${a.cy*K+1.8}">${d.s}</text>`;});
  return s+'</svg>';
 }
-const MPAR=['expPast','tkExtraC','tkExtraP','aQueb','aPast','aEnv','aCam','aIns','aCasc','aMap','nivRack','exigA','exigH','fixCam'];
+const MPAR=['expPast','tkExtraC','tkExtraP','aQueb','aPast','aEnv','aCam','aIns','aCasc','aMap','nivRack','exigA','exigH','fixCam','aFil','ampLado','ampExtra'];
 const hConn=A=>{const g=['pas','tkp','env'].map(d=>A[d]),seen=[0],q=[0];while(q.length){const i=q.pop();g.forEach((x,j)=>{if(!seen.includes(j)&&(g[i].adj&x.m)){seen.push(j);q.push(j);}});}return seen.length===3;};
 /* ===== PLANO GENERADO DESDE LA ALTERNATIVA 2 (QAP) =====
    Cada área ocupa los módulos que le asignó el QAP; equipos, tanques y recorridos se ubican dentro de esos módulos. */
 const HOYM={dep:[11,12],que:[5,9],cru:[],pas:[3,4,7,8],tkp:[],env:[1],cam:[2],ins:[0],cas:[],map:[10]};
 const HOYT={dep:'Recepción y depósito (sureste)',que:'Banda de quebrado abierta y transferencia',cru:'Sin sala propia: tanques en el salón de pasteurización',pas:'Salón oeste',tkp:'Salón oeste, sin ubicación definida',env:'Sala norte central',cam:'Esquina noreste',ins:'Esquina noroeste',cas:'Sin sala propia',map:'Sala de maples y desecho'};
 function genLayout(A){
- const mods=d=>A[d].bl.map(i=>BL[i]),big=d=>mods(d).slice().sort((x,y)=>y.a-x.a)[0];
+ const MB=A.__BL||BL,FR=!!A.__free,EV=A.__env||{X0:0,Y0:0,XE:19.7,YS:24.45},XE=EV.XE,XW=EV.X0,YN=EV.Y0,mods=d=>A[d].bl.map(i=>MB[i]),big=d=>mods(d).slice().sort((x,y)=>y.a-x.a)[0];
  const bbox=d=>{const b=mods(d),x0=Math.min(...b.map(q=>q.x)),y0=Math.min(...b.map(q=>q.y)),x1=Math.max(...b.map(q=>q.x+q.w)),y1=Math.max(...b.map(q=>q.y+q.h));return {x:x0,y:y0,w:x1-x0,h:y1-y0};};
  const reg=d=>{const bb=bbox(d),ar=mods(d).reduce((s,q)=>s+q.a,0);if(Math.abs(ar-bb.w*bb.h)<.5)return bb;const B=big(d);return {x:B.x,y:B.y,w:B.w,h:B.h};};
  const ctr=R=>[R.x+R.w/2,R.y+R.h/2];
@@ -1543,9 +1555,13 @@ function genLayout(A){
  const eqR=p=>({t:p.t,x:p.cx-(p.hz?p.l:p.s)/2,y:p.cy-(p.hz?p.s:p.l)/2,w:p.hz?p.l:p.s,h:p.hz?p.s:p.l});
  const route=(...pts)=>{const o=[];const push=p=>{const l=o[o.length-1];if(!l||Math.abs(l[0]-p[0])>1e-6||Math.abs(l[1]-p[1])>1e-6)o.push([p[0],p[1]]);};pts.forEach((p,i)=>{if(i)push([p[0],pts[i-1][1]]);push(p);});return o;};
  const rooms=[],own={};
- DP.forEach((d,i)=>{const B=big(d.id);mods(d.id).forEach(b=>{own[b.i]=1;const isB=b===B;rooms.push({n:isB?i+1:undefined,t:isB?[B.w>=6.5?d.n:({pas:'Pasteurización',tkp:'Tanques PT',map:'Maples'}[d.id]||d.s)]:[],z:d.z,new:!HOYM[d.id].includes(b.i),p:R4(b.x,b.y,b.w,b.h),at:isB?[b.cx,b.y+1.1]:undefined,ar:A[d.id].a,sm:B.w<5});});});
- BL.filter(b=>!own[b.i]).forEach(b=>rooms.push({t:['Reserva',fmt(b.a)+' m²'],z:'x',p:R4(b.x,b.y,b.w,b.h),at:[b.cx,b.cy],sm:1}));
- rooms.push({t:['Filtro sanitario'],z:'p',p:R4(8.75,9.75,2.1,14.7),rot:1,at:[9.8,18.5]});OFF.forEach(o=>rooms.push(o));
+ DP.forEach((d,i)=>{const B=big(d.id);mods(d.id).forEach(b=>{own[b.i]=1;const isB=b===B;rooms.push({n:isB?i+1:undefined,t:isB?[B.w>=6.5?d.n:({pas:'Pasteurización',tkp:'Tanques PT',map:'Maples'}[d.id]||d.s)]:[],z:d.z,new:FR||!HOYM[d.id].includes(b.i),p:R4(b.x,b.y,b.w,b.h),at:isB?[b.cx,b.y+1.1]:undefined,ar:A[d.id].a,sm:B.w<5});});});
+ if(!FR)BL.filter(b=>!own[b.i]).forEach(b=>rooms.push({t:['Reserva',fmt(b.a)+' m²'],z:'x',p:R4(b.x,b.y,b.w,b.h),at:[b.cx,b.cy],sm:1}));
+ else if(A.res)mods('res').forEach((b,j)=>rooms.push({t:j?[]:['Reserva',fmt(A.res.a)+' m²'],z:'x',new:1,p:R4(b.x,b.y,b.w,b.h),at:[b.cx,b.cy],sm:1}));
+ let FIL0=[9.4,10.2],FILC=[9.8,18.5];
+ if(!FR)rooms.push({t:['Filtro sanitario'],z:'p',p:R4(8.75,9.75,2.1,14.7),rot:1,at:[9.8,18.5]});
+ else if(A.fil){const fb=mods('fil'),F0=fb.slice().sort((x,y)=>y.a-x.a)[0];fb.forEach(b=>rooms.push({t:b===F0?['Filtro sanitario']:[],z:'p',new:1,p:R4(b.x,b.y,b.w,b.h),rot:F0.h>F0.w*1.4?1:0,at:[F0.cx,F0.cy],sm:1}));FILC=[A.fil.cx,A.fil.cy];FIL0=[F0.cx-.4,F0.cx+.4];}
+ OFF.forEach(o=>rooms.push(o));
  const depC=[A.dep.cx,A.dep.cy],cs=c=>RF.c.q[c]>0;
  const qe=line(reg('que'),[{t:'Cargador',l:2.8,s:1.8},{t:'OptiBreaker',l:4.6,s:2.2}],depC),Cg=[qe.find(x=>x.t==='Cargador').cx,qe.find(x=>x.t==='Cargador').cy],Q=[qe.find(x=>x.t==='OptiBreaker').cx,qe.find(x=>x.t==='OptiBreaker').cy];
  const pe=line(reg('pas'),[{t:'Pasteurizador',l:4.6,s:1.3}])[0],PasC=[pe.cx,pe.cy];
@@ -1558,9 +1574,9 @@ function genLayout(A){
  const Tp=id=>{const t=tanks.find(x=>x.id===id);return [t.x,t.y];},crC=ctr(reg('cru')),ptC=[pt.reduce((s,t)=>s+t.cx,0)/pt.length,pt.reduce((s,t)=>s+t.cy,0)/pt.length];
  const CamC=[A.cam.cx,A.cam.cy],InsC=[A.ins.cx,A.ins.cy],MapC=[A.map.cx,A.map.cy];
  const cis=A.tkp.cx<=A.tkp.cy?'O':'N',vw=A.cam.fac.includes('N')?'N':'O',ins=A.ins.fac.includes('N')?'N':'O';
- const out=(side,p)=>side==='N'?[p[0],-3.2]:[-3.4,p[1]];
+ const out=(side,p)=>side==='N'?[p[0],YN-3.2]:[XW-3.4,p[1]];
  const flows=[
-  {id:'huevo',k:'huevo',on:'mp',d:route([23.5,depC[1]],depC,Cg)},
+  {id:'huevo',k:'huevo',on:'mp',d:route([XE+3.8,depC[1]],depC,Cg)},
   ...['E','Y','C'].map(k=>({id:'c'+k,k:'crudo',on:'q',s:k,d:route(Q,Tp('r'+k))})),
   {id:'feed',k:'crudo',on:'p',d:route(crC,PasC)},
   {id:'past',k:'past',on:'p',d:route(PasC,ptC)},
@@ -1568,23 +1584,163 @@ function genLayout(A){
   {id:'toenv',k:'past',on:'es',d:route(ptC,EnvC)},
   {id:'palpt',k:'palpt',on:'es',d:route(EnvC,CamC,out(vw,CamC))},
   {id:'env',k:'env',on:'es',d:route(out(ins,InsC),InsC,EnvC)},
-  {id:'casc',k:'casc',on:'q',d:route(Q,CasC,[21.8,CasC[1]])},
-  {id:'map',k:'map',on:'q',d:route(Cg,MapC,[21.8,MapC[1]])},
-  {id:'perL',k:'perL',on:'sh',d:route([9.4,26.3],[9.4,PasC[1]],PasC)},
-  {id:'perS',k:'perS',on:'sh',d:route([10.2,26.3],[10.2,Cg[1]],Cg)}];
- const R2=R=>[R.x,R.y,R.w,R.h],trucks=[{id:'mp',l:'Camión huevo',p:[23.6,depC[1]-5.5,2.6,11]},cis==='O'?{id:'ci',l:'Cisterna',p:[-6.2,ptC[1]-6.3,2.6,12.6]}:{id:'ci',l:'Cisterna',p:[ptC[0]-6.3,-6.2,12.6,2.6],hz:1},vw==='N'?{id:'vw',l:'Reparto',p:[CamC[0]-1.3,-8.4,2.6,5.2]}:{id:'vw',l:'Reparto',p:[-8.4,CamC[1]-1.3,5.2,2.6],hz:1}];
+  {id:'casc',k:'casc',on:'q',d:route(Q,CasC,[XE+2.1,CasC[1]])},
+  {id:'map',k:'map',on:'q',d:route(Cg,MapC,[XE+2.1,MapC[1]])},
+  {id:'perL',k:'perL',on:'sh',d:FR?route([FIL0[0],EV.YS+1.85],[FIL0[0],FILC[1]],PasC):route([9.4,26.3],[9.4,PasC[1]],PasC)},
+  {id:'perS',k:'perS',on:'sh',d:FR?route([FIL0[1],EV.YS+1.85],[FIL0[1],FILC[1]],Cg):route([10.2,26.3],[10.2,Cg[1]],Cg)}];
+ const R2=R=>[R.x,R.y,R.w,R.h],trucks=[{id:'mp',l:'Camión huevo',p:[XE+3.9,depC[1]-5.5,2.6,11]},cis==='O'?{id:'ci',l:'Cisterna',p:[XW-6.2,ptC[1]-6.3,2.6,12.6]}:{id:'ci',l:'Cisterna',p:[ptC[0]-6.3,YN-6.2,12.6,2.6],hz:1},vw==='N'?{id:'vw',l:'Reparto',p:[CamC[0]-1.3,YN-8.4,2.6,5.2]}:{id:'vw',l:'Reparto',p:[XW-8.4,CamC[1]-1.3,5.2,2.6],hz:1}];
  const side={N:[],O:[]};side[cis].push('cisterna');side[vw].push('pallets terminados');side[ins].push('insumos');
- const yard=[[28.2,10,'PATIO SUCIO (ESTE): huevo, cáscara, maples',1]];if(side.N.length)yard.push([8,-6.6,'FRENTE NORTE: '+side.N.join(', ')]);if(side.O.length)yard.push([-8.4,12,'FRENTE OESTE: '+side.O.join(', '),1]);
+ const yard=[[XE+8.5,10,'PATIO SUCIO (ESTE): huevo, cáscara, maples',1]];if(side.N.length)yard.push([8,YN-6.6,'FRENTE NORTE: '+side.N.join(', ')]);if(side.O.length)yard.push([XW-8.4,12,'FRENTE OESTE: '+side.O.join(', '),1]);
  const fronts='Este = huevo, cáscara y maples'+(side.N.length?' · Norte = '+side.N.join(', '):'')+(side.O.length?' · Oeste = '+side.O.join(', '):'');
- return {gen:1,rooms,labels:[],eq:qe.concat([pe,ee,ce]).map(eqR),tanks,flows,trucks,yard,bn:{P:R2(reg('pas')),T:R2(bbox('tkp')),D:R2(bbox('dep')),E:R2(reg('env')),C:R2(bbox('cam'))},dep:[depC[0],depC[1]+2],cam:[CamC[0],CamC[1]+1.4],info:{fronts,nFront:1+(side.N.length?1:0)+(side.O.length?1:0),cis,vw,ins}};
+ const vb=FR?[Math.min(-10,XW-10)*K,Math.min(-9,YN-9.5)*K,(Math.max(30,XE+10.5)-Math.min(-10,XW-10))*K,(Math.max(26.2,EV.YS+2.5)-Math.min(-9,YN-9.5))*K]:null;
+ return {gen:1,vb,env:FR?EV:null,rooms,labels:[],eq:qe.concat([pe,ee,ce]).map(eqR),tanks,flows,trucks,yard,bn:{P:R2(reg('pas')),T:R2(bbox('tkp')),D:R2(bbox('dep')),E:R2(reg('env')),C:R2(bbox('cam'))},dep:[depC[0],depC[1]+2],cam:[CamC[0],CamC[1]+1.4],info:{fronts,nFront:1+(side.N.length?1:0)+(side.O.length?1:0),cis,vw,ins}};
+}
+
+/* ===== ALTERNATIVAS 3 Y 4: LAYOUT SIN PAREDES =====
+   La nave se trata como espacio libre. Método de bandas con curva de llenado (familia MCRAFT / BLOCPLAN):
+   la nave se divide en bandas paralelas, las áreas se ubican en secuencia a lo largo de un recorrido en serpentina
+   y cada una toma el largo que su superficie necesita. El orden se busca con recocido simulado.
+   Alternativa 3 ordena por higiene → relaciones A → momento de transporte (QAP); la 4 por higiene → puntaje de cercanías (SLP).
+   Reglas que se mantienen: superficie de cada área, fachadas de camión (patio sucio al este, frente limpio al norte u oeste),
+   ingreso de personal por el sur, relaciones X, sala de quebrado con lugar para la OptiBreaker y oficinas existentes. */
+const FIL={id:'fil',n:'Filtro sanitario y circulación de personal',s:'Filtro',z:'p',fac:'S'};
+const DPF=DP.concat([FIL]);
+const OFFR={x:0,y:19.55,w:8.75,h:4.9};
+const G5=v=>Math.round(v*20)/20;
+function frBands(env,ori,sp){
+ const {X0,Y0,XE,YS,side}=env,B=[];
+ if(ori==='v'){const xs=[X0];if(side==='O')xs.push(0);sp.a.forEach(x=>xs.push(x));xs.push(8.75);sp.b.forEach(x=>xs.push(x));if(side==='E')xs.push(19.7);xs.push(XE);
+  for(let i=0;i<xs.length-1;i++){const xa=xs[i],xb=xs[i+1];if(xb-xa<1.79)return null;let ya,yb;if(xa<-1e-6){ya=0;yb=24.45;}else if(xb<=8.75+1e-6){ya=Y0;yb=19.55;}else if(xa>=19.7-1e-6){ya=0;yb=24.45;}else{ya=Y0;yb=YS;}B.push({o:'v',x:xa,y:ya,W:xb-xa,L:yb-ya});}}
+ else{const ys=[Y0];if(side==='N')ys.push(0);sp.c.forEach(y=>ys.push(y));ys.push(19.55);if(side==='S')ys.push(24.45);ys.push(YS);
+  for(let i=0;i<ys.length-1;i++){const ya=ys[i],yb=ys[i+1];if(yb-ya<1.79)return null;let xa,xb;if(ya<-1e-6){xa=0;xb=19.7;}else if(ya>=19.55-1e-6){xa=8.75;xb=XE;}else{xa=X0;xb=XE;}B.push({o:'h',x:xa,y:ya,W:yb-ya,L:xb-xa});}}
+ B.forEach((b,i)=>b.rev=i%2===1);return B;
+}
+function frFill(seq,items,B){
+ const P={};let bi=0,pos=0,last=null;
+ const put=(id,b,p0,len)=>{if(len<=1e-6)return;const a0=b.rev?b.L-p0-len:p0;const r=b.o==='v'?{x:b.x,y:b.y+a0,w:b.W,h:len}:{x:b.x+a0,y:b.y,w:len,h:b.W};(P[id]=P[id]||[]).push(r);};
+ for(const ix of seq){const it=items[ix];let need=it.a;last=it.id;
+  while(need>1e-6&&bi<B.length){const b=B[bi],rem=b.L-pos;let take=Math.min(rem,G5(need/b.W));if(take<=0)take=Math.min(rem,.05);if(rem-take<.5)take=rem;put(it.id,b,pos,take);need-=take*b.W;if(need>0&&need<2)need=0;pos+=take;if(pos>=b.L-1e-6){bi++;pos=0;}}}
+ if(last)while(bi<B.length){const b=B[bi];put(last,b,pos,b.L-pos);bi++;pos=0;}
+ return P;
+}
+const rAdj=(a,b)=>{let o=0;if(Math.abs(a.x+a.w-b.x)<.01||Math.abs(b.x+b.w-a.x)<.01)o=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);else if(Math.abs(a.y+a.h-b.y)<.01||Math.abs(b.y+b.h-a.y)<.01)o=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);return o;};
+function frFac(rs,env){const {X0,Y0,XE,YS}=env;let f='';const t=(c,ok)=>{if(ok&&!f.includes(c))f+=c;};rs.forEach(r=>{t('N',Math.abs(r.y-Y0)<.01&&r.w>=1);t('E',Math.abs(r.x+r.w-XE)<.01&&r.h>=1);t('O',Math.abs(r.x-X0)<.01&&r.h>=1);t('S',Math.abs(r.y+r.h-YS)<.01&&r.x>=8.75-.01&&r.w>=1);});return f;}
+function frEval(P,env,req,flows,qn,full){
+ const ids=Object.keys(P),A={};let H=0;const why=full?[]:{push(){}};
+ ids.forEach(id=>{const rs=P[id],a=rs.reduce((s,r)=>s+r.w*r.h,0),cx=rs.reduce((s,r)=>s+(r.x+r.w/2)*r.w*r.h,0)/a,cy=rs.reduce((s,r)=>s+(r.y+r.h/2)*r.w*r.h,0)/a;A[id]={rs,a,cx,cy,fac:frFac(rs,env),nb:{}};});
+ ids.forEach((p,i)=>{for(let j=i+1;j<ids.length;j++){const q=ids[j];let L=0;A[p].rs.forEach(r=>A[q].rs.forEach(s=>{const o=rAdj(r,s);if(o>0)L+=o;}));if(L>=1){A[p].nb[q]=L;A[q].nb[p]=L;}}});
+ DPF.forEach(d=>{const x=A[d.id];if(!x){H+=5;why.push(d.s+': sin lugar');return;}
+  const mn=d.id==='fil'?1.8:['cas','map','ins'].includes(d.id)?2.4:3,main=x.rs.slice().sort((p,q)=>q.w*q.h-p.w*p.h)[0];
+  if(Math.min(main.w,main.h)<mn){H++;why.push(`${d.s}: queda una franja de ${fmt(Math.min(main.w,main.h),1)} m de ancho`);}
+  x.rs.forEach(r=>{if(r!==main&&(Math.min(r.w,r.h)<1.2||r.w*r.h<1.5)){H++;why.push(d.s+': queda un recorte muy chico');}});
+  if(x.rs.length>1){const seen=[0],st=[0];while(st.length){const k=st.pop();x.rs.forEach((r,j)=>{if(!seen.includes(j)&&rAdj(x.rs[k],r)>=1){seen.push(j);st.push(j);}});}if(seen.length<x.rs.length){H+=2;why.push(d.s+': queda partida en dos');}}
+  if(d.fac&&![...d.fac].some(ch=>x.fac.includes(ch))&&!(d.id==='fil'&&x.rs.some(r=>rAdj(r,OFFR)>=1))){H++;why.push(`${d.s}: sin fachada ${d.fac==='E'?'este (patio sucio)':d.fac==='S'?'sur ni contacto con las oficinas (ingreso de personal)':'norte u oeste (frente limpio)'}`);}
+  if(req[d.id]&&x.a<req[d.id]-2.05){H++;why.push(d.s+': le falta superficie');}});
+ if(A.que&&!A.que.rs.some(r=>(Math.max(r.w,r.h)>=qn.L-1e-6&&Math.min(r.w,r.h)>=qn.W-1e-6))){H+=2;why.push('Quebrado: la OptiBreaker no entra con su circulación');}
+ let h=0,a=0,sp=0;
+ for(let i=0;i<DPF.length;i++)for(let j=i+1;j<DPF.length;j++){const p=DPF[i].id,q=DPF[j].id,r=relOf(p,q),ad=!!(A[p]&&A[p].nb[q]);if(r==='X'&&ad){H++;why.push(`${DPF[i].s} y ${DPF[j].s} quedan pegados (relación X)`);}if(r==='A'&&!ad)a++;if(ad)sp+=RW[r];}
+ {const g=['pas','tkp','env'],seen=['pas'],st=['pas'];while(st.length){const k=st.pop();g.forEach(x=>{if(!seen.includes(x)&&A[k]&&A[k].nb[x]){seen.push(x);st.push(x);}});}h=seen.length===3?0:1;}
+ const d=(p,q)=>{const P1=A[p]||A[q],ext=A[p]?q:p;if(!P1)return 100;if(!A[p]&&!['EXT_E','CIS','EXT_C'].includes(p))return 100;if(!A[q]&&!['EXT_E','CIS','EXT_C'].includes(q))return 100;if(A[p]&&A[q])return Math.abs(A[p].cx-A[q].cx)+Math.abs(A[p].cy-A[q].cy);if(ext==='EXT_E')return env.XE-P1.cx+3;if(ext==='CIS')return Math.min(P1.cx-env.X0,P1.cy-env.Y0)+2;return (P1.fac.includes('N')?P1.cy-env.Y0:P1.cx-env.X0)+2;};
+ let c=0;flows.forEach(f=>{c+=f[2]*d(f[0],f[1])/1000;});
+ return {A,H,h,a,sp,c,why};
+}
+function frSolve(req,flows){
+ const t0=performance.now(),qn=qNeed(),aFil=Math.max(0,V('aFil')),R=DP.reduce((s,d)=>s+req[d.id],0)+aFil,ext=Math.max(0,V('ampExtra'));
+ const U0=19.7*24.45-OFFR.w*OFFR.h,need=R+ext-U0,lado=V('ampLado');
+ const envs=[];if(need<=0)envs.push({X0:0,Y0:0,XE:19.7,YS:24.45,side:'',e:0});
+ else{const LEN={N:19.7,S:10.95,E:24.45,O:24.45};(lado==='auto'?['N','S','E','O']:[lado]).forEach(sd=>{const e=Math.max(3,Math.ceil(need/LEN[sd]/.5)*.5);envs.push({X0:sd==='O'?-e:0,Y0:sd==='N'?-e:0,XE:19.7+(sd==='E'?e:0),YS:24.45+(sd==='S'?e:0),side:sd,e});});}
+ const aE=DP.filter(d=>d.fac==='E').reduce((t,d)=>t+req[d.id],0),aN=DP.filter(d=>d.fac==='NO').reduce((t,d)=>t+req[d.id],0);
+ const wE=G5(aE/24.45+.05),xE=G5(19.7-wE),hN=G5(aN/19.7+.05),mid=G5((8.75+xE)/2);
+ const SPV={a:[[],[4.4],[6.3]],b:[[],[14.2],[10.85],[16.4],[10.85,16.4],[13],[12.4,16.05],[xE],[mid,xE],[10.85,xE],[G5(xE-5.8),xE]].filter(v=>v.every((x,i)=>x>8.75+1.8&&x<19.7-1.8&&(i===0||x-v[i-1]>=1.8)))};
+ const SPH=[[],[9.75],[4.75,9.75,14.65],[4.75,14.65],[4.75,9.75],[9.75,14.65],[6.5,13.05],[4.9,9.8,14.65],[4.75],[14.65],[hN],[hN,G5((hN+19.55)/2)],[hN,G5(hN+(19.55-hN)/3),G5(hN+2*(19.55-hN)/3)]].filter(v=>v.every((y,i)=>y>1.8&&y<19.55-1.8&&(i===0||y-v[i-1]>=1.8)));
+ let seed=97;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const ORD=['dep','que','map','cas','cru','pas','tkp','env','cam','ins','fil','res'];
+ const best={q:null,s:null};let nEval=0,nCfg=0;
+ /* evaluación rápida con índices numéricos */
+ const nD=DPF.length,DI={};DPF.forEach((d,i)=>DI[d.id]=i);const FB={N:1,E:2,O:4,S:8};
+ const FR=DPF.map(d=>d.fac?[...d.fac].reduce((m,ch)=>m|FB[ch],0):0),RQ=DPF.map(d=>d.id==='fil'?aFil:req[d.id]),MN=DPF.map(d=>d.id==='fil'?1.8:['cas','map','ins'].includes(d.id)?2.4:3);
+ const RWm=new Float64Array(nD*nD),RA=new Uint8Array(nD*nD),RXm=new Uint8Array(nD*nD);
+ for(let i=0;i<nD;i++)for(let j=0;j<nD;j++)if(i!==j){const r=relOf(DPF[i].id,DPF[j].id);RWm[i*nD+j]=RW[r];RA[i*nD+j]=r==='A'?1:0;RXm[i*nD+j]=r==='X'?1:0;}
+ const EXT={EXT_E:-1,CIS:-2,EXT_C:-3},FL=flows.map(f=>[f[0] in EXT?EXT[f[0]]:DI[f[0]],f[1] in EXT?EXT[f[1]]:DI[f[1]],f[2]/1000]);
+ const iPas=DI.pas,iTkp=DI.tkp,iEnv=DI.env,iQue=DI.que,iFil=DI.fil,OFF2=[OFFR.x,OFFR.y,OFFR.w,OFFR.h];
+ const fill2=(seq,items,B)=>{const Rr=items.map(()=>[]);let bi=0,pos=0,last=-1;
+  for(const ix of seq){let need=items[ix].a;last=ix;while(need>1e-6&&bi<B.length){const b=B[bi],rem=b.L-pos;let take=Math.min(rem,G5(need/b.W));if(take<=0)take=Math.min(rem,.05);if(rem-take<.5)take=rem;if(take>1e-6){const a0=b.rev?b.L-pos-take:pos;Rr[ix].push(b.o==='v'?[b.x,b.y+a0,b.W,take]:[b.x+a0,b.y,take,b.W]);}need-=take*b.W;if(need>0&&need<2)need=0;pos+=take;if(pos>=b.L-1e-6){bi++;pos=0;}}}
+  if(last>=0)while(bi<B.length){const b=B[bi],take=b.L-pos;if(take>1e-6){const a0=b.rev?0:pos;Rr[last].push(b.o==='v'?[b.x,b.y+a0,b.W,take]:[b.x+a0,b.y,take,b.W]);}bi++;pos=0;}
+  return Rr;};
+ const ad2=(a,b)=>{if(Math.abs(a[0]+a[2]-b[0])<.01||Math.abs(b[0]+b[2]-a[0])<.01)return Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]);if(Math.abs(a[1]+a[3]-b[1])<.01||Math.abs(b[1]+b[3]-a[1])<.01)return Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]);return 0;};
+ const ev2=(Rr,c)=>{const env=c.env,m=c.items.length,dIx=c.dIx;let H=0;const ar=new Float64Array(m),cx=new Float64Array(m),cy=new Float64Array(m),fc=new Uint8Array(m),NB=new Uint8Array(m*m);
+  for(let k=0;k<m;k++){const rs=Rr[k];let a=0,sx=0,sy=0,f=0,mi=-1,ma=0;for(let t=0;t<rs.length;t++){const r=rs[t],q=r[2]*r[3];a+=q;sx+=(r[0]+r[2]/2)*q;sy+=(r[1]+r[3]/2)*q;if(q>ma){ma=q;mi=t;}
+    if(Math.abs(r[1]-env.Y0)<.01&&r[2]>=1)f|=1;if(Math.abs(r[0]+r[2]-env.XE)<.01&&r[3]>=1)f|=2;if(Math.abs(r[0]-env.X0)<.01&&r[3]>=1)f|=4;if(Math.abs(r[1]+r[3]-env.YS)<.01&&r[0]>=8.74&&r[2]>=1)f|=8;}
+   ar[k]=a;cx[k]=a?sx/a:0;cy[k]=a?sy/a:0;fc[k]=f;const di=dIx[k];if(di<0||!rs.length){if(di>=0)H+=5;continue;}
+   const mr=rs[mi];if(Math.min(mr[2],mr[3])<MN[di])H++;for(let t=0;t<rs.length;t++)if(t!==mi){const r=rs[t];if(Math.min(r[2],r[3])<1.2||r[2]*r[3]<1.5)H++;}
+   if(rs.length>1){let seen=1,grow=true;while(grow){grow=false;for(let t=0;t<rs.length;t++)if(!(seen&(1<<t)))for(let u=0;u<rs.length;u++)if((seen&(1<<u))&&ad2(rs[t],rs[u])>=1){seen|=1<<t;grow=true;break;}}if(seen!==(1<<rs.length)-1)H+=2;}
+   if(FR[di]&&!(FR[di]&f)&&!(di===iFil&&rs.some(r=>ad2(r,OFF2)>=1)))H++;if(a<RQ[di]-2.05)H++;
+   if(di===iQue){let ok=false;for(const r of rs)if(Math.max(r[2],r[3])>=qn.L-1e-6&&Math.min(r[2],r[3])>=qn.W-1e-6)ok=true;if(!ok)H+=2;}}
+  for(let k=0;k<m;k++)for(let l=k+1;l<m;l++){let L=0;const A1=Rr[k],B1=Rr[l];for(let t=0;t<A1.length;t++)for(let u=0;u<B1.length;u++){const o=ad2(A1[t],B1[u]);if(o>0)L+=o;}if(L>=1){NB[k*m+l]=1;NB[l*m+k]=1;}}
+  let aM=0,sp=0;const kOf=c.kOf;
+  for(let i=0;i<nD;i++)for(let j=i+1;j<nD;j++){const k=kOf[i],l=kOf[j];const adj=k>=0&&l>=0&&NB[k*m+l];if(RXm[i*nD+j]&&adj)H++;if(RA[i*nD+j]&&!adj)aM++;if(adj)sp+=RWm[i*nD+j];}
+  const kp=kOf[iPas],kt=kOf[iTkp],ke=kOf[iEnv],e1=NB[kp*m+kt],e2=NB[kt*m+ke],e3=NB[kp*m+ke],h=(e1+e2+e3)>=2?0:1;
+  let co=0;for(const f of FL){const a=f[0],b=f[1];let d;if(a>=0&&b>=0){const k=kOf[a],l=kOf[b];d=Math.abs(cx[k]-cx[l])+Math.abs(cy[k]-cy[l]);}else{const k=kOf[a>=0?a:b],x=a>=0?b:a;d=x===-1?env.XE-cx[k]+3:x===-2?Math.min(cx[k]-env.X0,cy[k]-env.Y0)+2:((fc[k]&1)?cy[k]-env.Y0:cx[k]-env.X0)+2;}co+=f[2]*d;}
+  return {H,h,a:aM,sp,c:co};};
+ const scQ=e=>e.H*2e5+e.h*5e4+e.a*2e4+e.c,scS=e=>e.H*2e5+e.h*5e4-e.sp*4e3+e.c,SC={q:scQ,s:scS};
+ const sa=(c,w,start,IT,T0)=>{const sc=SC[w];let cur=start.slice(),cs=sc(ev2(fill2(cur,c.items,c.B),c));nEval++;let bs=cs,bq=cur.slice();
+  for(let it=0;it<IT;it++){const T=T0*Math.pow(1e-4,it/IT),nx=cur.slice(),i=Math.floor(rnd()*nx.length),j=Math.floor(rnd()*nx.length);if(i===j)continue;if(rnd()<.5){const t=nx[i];nx[i]=nx[j];nx[j]=t;}else{const [v]=nx.splice(i,1);nx.splice(j,0,v);}
+   const ns=sc(ev2(fill2(nx,c.items,c.B),c));nEval++;if(ns<cs||rnd()<Math.exp((cs-ns)/T)){cur=nx;cs=ns;if(ns<bs){bs=ns;bq=nx.slice();}}}
+  return {sc:bs,seq:bq};};
+ const C=[];envs.forEach(env=>{
+  const U=(env.XE-env.X0)*(env.YS-env.Y0)-OFFR.w*OFFR.h-(env.side==='S'?8.75*env.e:0),slack=U-R,items=DP.map(d=>({id:d.id,a:req[d.id]})).concat([{id:'fil',a:aFil}]);
+  if(slack>=2)items.push({id:'res',a:slack});
+  const dIx=items.map(it=>it.id in DI?DI[it.id]:-1),kOf=DPF.map(d=>items.findIndex(it=>it.id===d.id));
+  const init=ORD.map(id=>items.findIndex(x=>x.id===id)).filter(i=>i>=0);
+  SPV.a.forEach(a=>SPV.b.forEach(b=>C.push({env,ori:'v',sp:{a,b},items,init,dIx,kOf})));SPH.forEach(cc=>C.push({env,ori:'h',sp:{c:cc},items,init,dIx,kOf}));});
+ C.forEach(c=>{c.B=frBands(c.env,c.ori,c.sp);});const CV=C.filter(c=>c.B);nCfg=CV.length;
+ if(window.__FRDBG)window.__FRDBG={CV,ev2,fill2,sa,SC,req,DPF:DPF.map(d=>d.id)};
+ ['q','s'].forEach(w=>{
+  CV.forEach(c=>{c['r'+w]=sa(c,w,c.init,900,1.5e5);});
+  CV.slice().sort((x,y)=>x['r'+w].sc-y['r'+w].sc).slice(0,6).forEach(c=>{let b=c['r'+w];for(let rs=0;rs<4;rs++){const st=rs===0?b.seq:rs===1?c.init:c.items.map((_,i)=>i).sort(()=>rnd()-.5),r=sa(c,w,st,6000,rs===0?2e4:1.5e5);if(r.sc<b.sc)b=r;}
+   if(!best[w]||b.sc<best[w].sc)best[w]={sc:b.sc,seq:b.seq,env:c.env,ori:c.ori,sp:c.sp,B:c.B,items:c.items};});
+  const bw=best[w];if(bw)bw.e=frEval(frFill(bw.seq,bw.items,bw.B),bw.env,req,flows,qn,true);});
+ const out={ms:performance.now()-t0,nEval,nCfg,R,U0,need,ext};
+ ['q','s'].forEach(w=>{const b=best[w];if(!b){out[w]=null;return;}out[w]=frAsg(b,req);});
+ return out;
+}
+function frAsg(b,req){
+ const {e,env}=b,MB=[],A={__free:1,__BL:MB,__env:env,__ori:b.ori,__sp:b.sp,__nb:b.B.length,__why:e.why,__H:e.H};
+ const idOf={};DPF.forEach((d,i)=>idOf[d.id]=i);
+ Object.entries(e.A).forEach(([id,x])=>{const bl=x.rs.map(r=>{const i=MB.length;MB.push({i,n:`bloque ${fmt(r.w,1)} × ${fmt(r.h,1)} m`,x:r.x,y:r.y,w:r.w,h:r.h,a:r.w*r.h,cx:r.x+r.w/2,cy:r.y+r.h/2});return i;});
+  A[id]={bl,a:x.a,cx:x.cx,cy:x.cy,fac:x.fac,m:id==='res'?0:(1<<(idOf[id]??20)),adj:0,nb:x.nb};});
+ Object.keys(A).forEach(id=>{if(id.startsWith('__'))return;A[id].adj=Object.keys(A[id].nb).reduce((m,q)=>m|(A[q]&&A[q].m||0),0);});
+ A.__resA=A.res?A.res.a:0;
+ const K={h:e.h,a:aMissOf(A),c:e.c,sp:slpScore(A),H:e.H};
+ return {A,k:K,e};
+}
+/* Paredes: compara el plano propuesto con las paredes de hoy sobre una grilla de 5 cm */
+function wallsOf(rooms,env){
+ const g=.05,X0=Math.min(0,env.X0)-g,Y0=Math.min(0,env.Y0)-g,XE=Math.max(19.7,env.XE)+g,YS=Math.max(24.45,env.YS)+g,nx=Math.round((XE-X0)/g),ny=Math.round((YS-Y0)/g);
+ const mk=()=>new Int16Array(nx*ny),paint=(G,r,id)=>{const i0=Math.round((r.x-X0)/g),i1=Math.round((r.x+r.w-X0)/g),j0=Math.round((r.y-Y0)/g),j1=Math.round((r.y+r.h-Y0)/g);for(let j=Math.max(0,j0);j<Math.min(ny,j1);j++)for(let i=Math.max(0,i0);i<Math.min(nx,i1);i++)G[j*nx+i]=id;};
+ const E=mk(),N=mk(),MID={8:7,12:11};
+ BL.forEach(b=>paint(E,b,20+(MID[b.i]??b.i)));paint(E,{x:8.75,y:9.75,w:2.1,h:14.7},60);paint(E,OFFR,61);
+ rooms.forEach(([id,r])=>paint(N,r,id));paint(N,OFFR,61);
+ const seg={dem:[],neu:[]};let dm=0,nw=0;
+ for(let i=0;i<nx-1;i++){let sd=-1,sn=-1;for(let j=0;j<=ny;j++){const k=j*nx+i,ok=j<ny,ew=ok&&E[k]!==E[k+1],nn=ok&&N[k]!==N[k+1],d=ew&&!nn,n=nn&&!ew;if(d){dm++;if(sd<0)sd=j;}else if(sd>=0){seg.dem.push([X0+(i+1)*g,Y0+sd*g,X0+(i+1)*g,Y0+j*g]);sd=-1;}if(n){nw++;if(sn<0)sn=j;}else if(sn>=0){seg.neu.push([X0+(i+1)*g,Y0+sn*g,X0+(i+1)*g,Y0+j*g]);sn=-1;}}}
+ for(let j=0;j<ny-1;j++){let sd=-1,sn=-1;for(let i=0;i<=nx;i++){const k=j*nx+i,ok=i<nx,ew=ok&&E[k]!==E[k+nx],nn=ok&&N[k]!==N[k+nx],d=ew&&!nn,n=nn&&!ew;if(d){dm++;if(sd<0)sd=i;}else if(sd>=0){seg.dem.push([X0+sd*g,Y0+(j+1)*g,X0+i*g,Y0+(j+1)*g]);sd=-1;}if(n){nw++;if(sn<0)sn=i;}else if(sn>=0){seg.neu.push([X0+sn*g,Y0+(j+1)*g,X0+i*g,Y0+(j+1)*g]);sn=-1;}}}
+ const fl=a=>a.filter(s=>Math.hypot(s[2]-s[0],s[3]-s[1])>=.3);seg.dem=fl(seg.dem);seg.neu=fl(seg.neu);
+ seg.demM=seg.dem.reduce((t,s)=>t+Math.hypot(s[2]-s[0],s[3]-s[1]),0);seg.neuM=seg.neu.reduce((t,s)=>t+Math.hypot(s[2]-s[0],s[3]-s[1]),0);
+ seg.ampM2=env.e?(env.side==='S'?(env.XE-8.75)*env.e:env.side==='N'?19.7*env.e:24.45*env.e):0;return seg;
+}
+function obraOf(A){
+ if(!A)return null;const rooms=[];const ids=DPF.map(d=>d.id).concat(['res']);
+ if(A.__free){ids.forEach((id,n)=>{if(A[id])A[id].bl.forEach(b=>rooms.push([1+n,A.__BL[b]]));});return wallsOf(rooms,A.__env);}
+ const own={};DP.forEach((d,n)=>A[d.id].bl.forEach(b=>{own[b]=1;rooms.push([1+n,BL[b]]);}));BL.forEach(b=>{if(!own[b.i])rooms.push([100+({8:7,12:11}[b.i]??b.i),b]);});rooms.push([60,{x:8.75,y:9.75,w:2.1,h:14.7}]);
+ return wallsOf(rooms,{X0:0,Y0:0,XE:19.7,YS:24.45,e:0});
 }
 
 /* ===== COMPARACIÓN DE LOS TRES LAYOUTS ===== */
-const LNAME={opt:'Alternativa 2 (QAP)',slp:'Alternativa 1 (SLP)',ide:'Layout ideal (diseño manual)',ini:'Inicial (hoy)'};
+const LNAME={opt:'Alternativa 2 (QAP)',slp:'Alternativa 1 (SLP)',fq:'Alternativa 3 (QAP sin paredes)',fs:'Alternativa 4 (SLP sin paredes)',ide:'Layout ideal (diseño manual)',ini:'Inicial (hoy)'};
 let lastSel='opt';
 const LK=()=>{const k=layMode==='ini'?lastSel:layMode;return LAY[k]?k:(LAY.opt?'opt':'ide');};
-const asgOf=k=>!OPT?null:k==='opt'?(OPT.best?OPT.best.A:null):k==='slp'?(OPT.res.slp?OPT.res.slp.A:null):k==='ide'?OPT.P:null;
-const keyOfL=k=>!OPT?null:k==='opt'?(OPT.best?OPT.best.k:null):k==='slp'?(OPT.res.slp?OPT.res.slp.k:null):k==='ide'?OPT.pk:null;
+const asgOf=k=>!OPT?null:k==='opt'?(OPT.best?OPT.best.A:null):k==='slp'?(OPT.res.slp?OPT.res.slp.A:null):k==='ide'?OPT.P:k==='fq'?(OPT.free&&OPT.free.q?OPT.free.q.A:null):k==='fs'?(OPT.free&&OPT.free.s?OPT.free.s.A:null):null;
+const keyOfL=k=>!OPT?null:k==='opt'?(OPT.best?OPT.best.k:null):k==='slp'?(OPT.res.slp?OPT.res.slp.k:null):k==='ide'?OPT.pk:k==='fq'?(OPT.free&&OPT.free.q?OPT.free.q.k:null):k==='fs'?(OPT.free&&OPT.free.s?OPT.free.s.k:null):null;
 function metr(key){const k=RF.k,c=RF.c,A=Math.PI*(V('dPipe')/1000)**2/4*1000,o={mom:0,hold:0,tr:0};
  FLW.forEach(([id,n,q,cau])=>{const m=flowLen(key,id),kg=q?q(k,c):null,Q=cau?cau(c):0;if(kg!==null&&kg>0)o.mom+=kg*m/1000;if(cau&&Q>0){o.hold+=m*A;if(['cE','feed','past','granel'].includes(id))o.tr+=m*A/Q*3600;}});
  o.fork=k.palDia*2*flowLen(key,'huevo');o.x=crosses(LAY[key]).length;return o;}
@@ -1615,9 +1771,11 @@ function dimRender(lk){
 function cmp3(){
  const el=$('#tCmp3');if(!el)return;
  if(!OPT||!RF){el.innerHTML='<tbody><tr><td>Calculando…</td></tr></tbody>';return;}
- const K=['ide','slp','opt'].filter(k=>LAY[k]&&asgOf(k)),M=Object.fromEntries(['ini',...K].map(k=>[k,metr(k)])),nA=OPT.nA;
- const free=A=>BL.filter(b=>!DP.some(d=>A[d.id].m&(1<<b.i))).reduce((s,b)=>s+b.a,0);
- const moved=A=>DP.filter(d=>!(A[d.id].bl.length===HOYM[d.id].length&&A[d.id].bl.every(b=>HOYM[d.id].includes(b)))).length;
+const K=['ide','slp','opt','fq','fs'].filter(k=>LAY[k]&&asgOf(k)),M=Object.fromEntries(['ini',...K].map(k=>[k,metr(k)])),nA=OPT.nA;
+ const free=A=>A.__free?(A.__resA||0):BL.filter(b=>!DP.some(d=>A[d.id].m&(1<<b.i))).reduce((s,b)=>s+b.a,0);
+ const hc=d=>{const m=HOYM[d].map(i=>BL[i]),a=m.reduce((t,b)=>t+b.a,0);return a?[m.reduce((t,b)=>t+b.cx*b.a,0)/a,m.reduce((t,b)=>t+b.cy*b.a,0)/a]:null;};
+ const moved=A=>A.__free?DP.filter(d=>{const c=hc(d.id);return !c||Math.abs(c[0]-A[d.id].cx)+Math.abs(c[1]-A[d.id].cy)>3;}).length:DP.filter(d=>!(A[d.id].bl.length===HOYM[d.id].length&&A[d.id].bl.every(b=>HOYM[d.id].includes(b)))).length;
+ const ob=k=>LAY[k]&&LAY[k].obra;
  const fits=k=>k==='ide'?!OPT.pv.length:true;
  const R=[
   ['Momento de transporte','t·m/día',k=>M[k].mom,'min',v=>fmt(v,1),1],
@@ -1634,24 +1792,28 @@ function cmp3(){
   ['OptiBreaker Basic 6 entra en la sala de quebrado con circulación','',k=>qFitK(k).ok?1:0,'max',v=>v?'sí':'no',1],
   ['Largo libre en la sala para cargador, desapilador y mesa de rodillos','m',k=>qFitK(k).free,'max',v=>fmt(v,1),1],
   ['Reserva libre para crecer','m²',k=>free(asgOf(k)),'max',v=>fmt(v)],
+  ['Paredes a demoler','m',k=>ob(k)?ob(k).demM:NaN,'min',v=>Number.isFinite(v)?fmt(v,1):'—'],
+  ['Paredes nuevas','m',k=>ob(k)?ob(k).neuM:NaN,'min',v=>Number.isFinite(v)?fmt(v,1):'—'],
+  ['Ampliación de la nave','m²',k=>ob(k)?ob(k).ampM2:NaN,'min',v=>Number.isFinite(v)?fmt(v):'—'],
   ['Áreas que cambian de lugar (obra)','',k=>moved(asgOf(k)),'min',v=>fmt(v)],
   ['Requisitos cumplidos frente a hoy','',k=>reqOk(k),'max',v=>`${v} de 7`]];
  const pros={},cons={};K.forEach(k=>{pros[k]=[];cons[k]=[];});
- const body=R.map(([lab,u,f,b,fm,ini])=>{const vals=Object.fromEntries(K.map(k=>[k,f(k)])),arr=K.map(k=>vals[k]),best=b==='min'?Math.min(...arr):Math.max(...arr),worst=b==='min'?Math.max(...arr):Math.min(...arr),allEq=Math.abs(best-worst)<1e-6;
-  const cell=k=>{const v=vals[k],isB=!allEq&&Math.abs(v-best)<1e-6,isW=!allEq&&Math.abs(v-worst)<1e-6;if(isB)pros[k].push(`${lab}: ${fm(v)}${u?' '+u:''}`);if(isW)cons[k].push(`${lab}: ${fm(v)}${u?' '+u:''}`);return `<td class="n" style="${isB?'background:#DFF3E6;font-weight:700':isW?'background:#FDE3E1':''}">${fm(v)}</td>`;};
+ const body=R.map(([lab,u,f,b,fm,ini])=>{const vals=Object.fromEntries(K.map(k=>[k,f(k)])),arr=K.map(k=>vals[k]).filter(Number.isFinite),best=b==='min'?Math.min(...arr):Math.max(...arr),worst=b==='min'?Math.max(...arr):Math.min(...arr),allEq=Math.abs(best-worst)<1e-6;
+  const cell=k=>{const v=vals[k],isB=Number.isFinite(v)&&!allEq&&Math.abs(v-best)<1e-6,isW=Number.isFinite(v)&&!allEq&&Math.abs(v-worst)<1e-6;if(isB)pros[k].push(`${lab}: ${fm(v)}${u?' '+u:''}`);if(isW)cons[k].push(`${lab}: ${fm(v)}${u?' '+u:''}`);return `<td class="n" style="${isB?'background:#DFF3E6;font-weight:700':isW?'background:#FDE3E1':''}">${fm(v)}</td>`;};
   return `<tr><td>${lab}${u?` <span class="note">(${u})</span>`:''}</td><td class="n">${ini?fm(lab.startsWith('Frentes')?1:f('ini')):'—'}</td>${K.map(cell).join('')}</tr>`;}).join('');
  const ord=K.slice().sort((a,b)=>{const fa=fits(a),fb=fits(b);if(fa!==fb)return fa?-1:1;const x=keyOfL(a),y=keyOfL(b);return kLess(x,y)?-1:kLess(y,x)?1:0;});
  const rank=k=>fits(k)?(ord.indexOf(k)+1)+'.º':'fuera (no entra)';
  const li=a=>a.length?'<ul style="margin:0;padding-left:16px">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<span class="note">—</span>';
  el.innerHTML=`<thead><tr><th>Indicador</th><th class="n">${LNAME.ini}</th>${K.map(k=>`<th class="n" style="${k===LK()?'outline:2px solid var(--fut)':''}">${LNAME[k]}${k===LK()?' · en vista':''}</th>`).join('')}</tr></thead><tbody>${body}
   <tr><td><b>Puesto en el orden del cálculo</b> <span class="note">(higiene → A → momento de diseño)</span></td><td class="n">—</td>${K.map(k=>`<td class="n"><b>${rank(k)}</b></td>`).join('')}</tr>
-  <tr><td><b>Ventajas</b> <span class="note">(mejor de los tres)</span></td><td></td>${K.map(k=>`<td style="vertical-align:top;font-size:13px">${li(pros[k])}</td>`).join('')}</tr>
-  <tr><td><b>Desventajas</b> <span class="note">(peor de los tres)</span></td><td></td>${K.map(k=>`<td style="vertical-align:top;font-size:13px">${li(cons[k])}</td>`).join('')}</tr></tbody>`;
+  <tr><td><b>Ventajas</b> <span class="note">(mejor de todas)</span></td><td></td>${K.map(k=>`<td style="vertical-align:top;font-size:13px">${li(pros[k])}</td>`).join('')}</tr>
+  <tr><td><b>Desventajas</b> <span class="note">(peor de todas)</span></td><td></td>${K.map(k=>`<td style="vertical-align:top;font-size:13px">${li(cons[k])}</td>`).join('')}</tr></tbody>`;
  const f=[];
  if(OPT.res.slp&&OPT.best&&DP.every(d=>OPT.res.slp.A[d.id].m===OPT.best.A[d.id].m))f.push(['i','Con estos datos el SLP y el QAP eligen lo mismo','Las alternativas 1 y 2 tienen la misma asignación de áreas: la comparación entre ellas no muestra diferencias.']);
  if(OPT.pv.length)f.push(['b','El layout ideal (diseño manual) no entra con la ampliación',OPT.pv.join('. ')+'.']);
  f.push(['w','Dos formas de medir el transporte','Las primeras cinco filas usan los flujos de hoy y los recorridos dibujados en cada plano; el momento de diseño usa los flujos con la pasteurizadora de diseño y la distancia entre centros de área. Pueden no coincidir: el cálculo del QAP elige con la segunda.']);
- f.push(['i','Cómo leer la tabla','Verde = mejor de los tres; rosado = peor de los tres; sin color = empate. La columna marcada es la que se ve en el plano y la que alimenta el resto de los indicadores de la pestaña.']);
+ f.push(['w','Alternativas 3 y 4: sin paredes','Se calculan sobre la nave como espacio libre: las paredes salen del flujo y no al revés. Las paredes «de hoy» se toman de los límites de los módulos del plano (salvo las mitades de un mismo salón): confirmar en el recorrido cuáles son muros y cuáles divisiones abiertas. La obra se mide en metros lineales; su costo no está cargado.']);
+ f.push(['i','Cómo leer la tabla','Verde = mejor de todas; rosado = peor de todas; sin color = empate. La columna marcada es la que se ve en el plano y la que alimenta el resto de los indicadores de la pestaña.']);
  $('#cmp3Txt').innerHTML=f.map(x=>`<div class="fnd ${x[0]}"><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
 }
 
@@ -1667,16 +1829,31 @@ if(!RX||RX.base!==RF.c||RX.ep!==V('expPast'))RX={base:RF.c,ep:V('expPast'),r:run
  const needA=V('exigA')==1,P=Object.fromEntries(Object.entries(PROPB).map(([d,ix])=>[d,subOf(ix)])),pc=qapCost(P,flows),needH=V('exigH')==1,pv=qapCheck(P,req,needA,needH),pk=keyOf(P,flows),res=(()=>{const t0=performance.now(),r=qapSolve(req,flows,needA,pv.length?null:pk,needH);r.ms=performance.now()-t0;return r;})(),best=res.top[0],nA=aTot();
   OPT={base:RF.c,key,c,k,act,pos,req,how,flows,needA,P,pc,needH,pv,pk,res,best,nA};
  LENOV.sig=LENOV.sig||{};[['opt',best],['slp',res.slp]].forEach(([kk,o])=>{const sg=o?DP.map(d=>o.A[d.id].m).join(','):'';if(LENOV.sig[kk]!==sg){LENOV[kk]={};LENOV.sig[kk]=sg;}});
- LAY.opt=best?genLayout(best.A):null;LAY.slp=res.slp?genLayout(res.slp.A):null;return OPT;
+ LAY.opt=best?genLayout(best.A):null;LAY.slp=res.slp?genLayout(res.slp.A):null;
+ const fr=frSolve(req,flows);OPT.free=fr;
+ [['fq',fr.q],['fs',fr.s]].forEach(([kk,o])=>{const sg=o?DPF.map(d=>o.A[d.id]?o.A[d.id].bl.map(b=>{const r=o.A.__BL[b];return [r.x,r.y,r.w,r.h].map(v=>v.toFixed(2)).join(':');}).join('/'):'').join(','):'';if(LENOV.sig[kk]!==sg){LENOV[kk]={};LENOV.sig[kk]=sg;}});
+ LAY.fq=fr.q?genLayout(fr.q.A):null;LAY.fs=fr.s?genLayout(fr.s.A):null;
+ [['opt',best&&best.A],['slp',res.slp&&res.slp.A],['fq',fr.q&&fr.q.A],['fs',fr.s&&fr.s.A]].forEach(([kk,A])=>{if(LAY[kk])LAY[kk].obra=obraOf(A);});
+ return OPT;
+}
+function freeRender(O){
+ const el=$('#mtFree');if(!el)return;const F=O.free;if(!F){el.innerHTML='';return;}
+ const sd={N:'norte',S:'sur',E:'este',O:'oeste'},bandTx=A=>{const sp=A.__sp;return A.__ori==='v'?`${A.__nb} bandas norte–sur${sp.a.length||sp.b.length?' con cortes en x = '+[...sp.a,...sp.b].map(x=>fmt(x,2)+' m').join(', '):''}`:`${A.__nb} bandas este–oeste${sp.c.length?' con cortes en y = '+sp.c.map(y=>fmt(y,2)+' m').join(', '):''}`;};
+ const row=(k,x)=>{if(!x)return `<tr><td>${LNAME[k]}</td><td colspan="7">Sin solución</td></tr>`;const A=x.A,o=LAY[k]&&LAY[k].obra,e=A.__env;return `<tr><td><b>${LNAME[k]}</b></td><td>${bandTx(A)}</td><td>${x.k.H?`<span class="chip r">${x.k.H} regla(s) sin cumplir</span><br><span class="note">${A.__why.join('; ')}</span>`:'<span class="chip d">Cumple todas</span>'}</td><td>${x.k.h?'partida':'contigua'}</td><td class="n">${O.nA-x.k.a} de ${O.nA}</td><td class="n">${fmt(x.k.c,1)}</td><td class="n">${x.k.sp}</td><td>${o?`${fmt(o.demM,1)} m demoler · ${fmt(o.neuM,1)} m nuevas${e.e?` · ampliar ${fmt(o.ampM2)} m² al ${sd[e.side]} (${fmt(e.e,1)} m)`:' · sin ampliación'}`:'—'}</td></tr>`;};
+ const need=F.need;
+ el.innerHTML=`<p class="note">Superficie que piden las áreas (incluido el filtro sanitario): <b>${fmt(F.R)} m²</b>. Superficie útil de la nave sin las oficinas: <b>${fmt(F.U0)} m²</b>. ${need>0?`<b>Faltan ${fmt(need)} m²</b>: el cálculo amplía la nave${V('ampLado')==='auto'?' y elige el lado que da mejor resultado':' hacia el lado indicado'} (disponibilidad de terreno a confirmar).`:`Sobran ${fmt(-need)} m², que quedan como reserva sin paredes para crecer.`} Se evaluaron ${fmt(F.nEval)} distribuciones en ${F.nCfg} configuraciones de bandas (${fmt(F.ms/1000,1)} s).</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Alternativa</th><th>Bandas elegidas</th><th>Reglas duras</th><th>Alta higiene</th><th class="n">Relaciones A</th><th class="n">Momento de diseño (t·m/día)</th><th class="n">Cercanías (pts)</th><th>Obra</th></tr></thead><tbody>${row('fq',F.q)}${row('fs',F.s)}<tr style="background:#FBEFD4"><td>${LNAME.opt} (con paredes)</td><td>Módulos del edificio</td><td>—</td><td>${O.best?O.best.k.h?'partida':'contigua':'—'}</td><td class="n">${O.best?O.nA-O.best.k.a+' de '+O.nA:'—'}</td><td class="n">${O.best?fmt(O.best.k.c,1):'—'}</td><td class="n">${O.best?O.best.k.sp:'—'}</td><td>${LAY.opt&&LAY.opt.obra?`${fmt(LAY.opt.obra.demM,1)} m demoler · ${fmt(LAY.opt.obra.neuM,1)} m nuevas`:'—'}</td></tr></tbody></table></div>
+ <div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>Área</th><th class="n">Necesita (m²)</th>${['fq','fs'].map(k=>`<th>${LNAME[k]}</th>`).join('')}</tr></thead><tbody>${DPF.map(d=>{const rq=d.id==='fil'?V('aFil'):O.req[d.id];return `<tr><td><b>${d.n}</b></td><td class="n">${fmt(rq,1)}</td>${['fq','fs'].map(k=>{const x=F[k==='fq'?'q':'s'];if(!x||!x.A[d.id])return '<td>—</td>';const a=x.A[d.id],fc=[...a.fac].map(ch=>sd[ch]).join(', ');return `<td>${fmt(a.a,1)} m² · ${a.bl.map(b=>x.A.__BL[b].n.replace('bloque ','')).join(' + ')}${fc?' · fachada '+fc:''}</td>`;}).join('')}</tr>`;}).join('')}${['fq','fs'].some(k=>F[k==='fq'?'q':'s']&&F[k==='fq'?'q':'s'].A.res)?`<tr><td>Reserva sin paredes</td><td class="n">—</td>${['fq','fs'].map(k=>{const x=F[k==='fq'?'q':'s'];return `<td>${x&&x.A.res?fmt(x.A.res.a,1)+' m²':'—'}</td>`;}).join('')}</tr>`:''}</tbody></table></div>
+ <p class="note">El filtro sanitario pasa a ser un área más (${fmt(V('aFil'),1)} m², la superficie del filtro actual) con relación A con pasteurización y E con envasado y quebrado; la cámara también se puede mover en estas dos alternativas, aunque su obra es la más cara. La obra se mide en metros lineales; su costo no está cargado.</p>`;
 }
 function metodoRender(){
- const O=optCompute();if(!O)return;const {c,k,act,pos,req,how,flows,needA,P,pc,needH,pv,pk,res,best,nA}=O,hTx=k=>k.h?'partida':'contigua';
+ const O=optCompute();if(!O)return;freeRender(O);const {c,k,act,pos,req,how,flows,needA,P,pc,needH,pv,pk,res,best,nA}=O,hTx=k=>k.h?'partida':'contigua';
  const inp=id=>{const p=PAR.find(x=>x.id===id);return `<tr><td>${p.l}</td><td class="n">${p.opts?`<select data-mp="${id}" aria-label="${p.l}">${p.opts.map(o=>`<option value="${o[0]}"${String(o[0])===String(p.v)?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input type="number" data-mp="${id}" value="${p.v}" step="${p.step||1}" aria-label="${p.l}">`}</td><td>${p.u}</td><td class="note">${p.src}</td></tr>`;};
  $('#mtPar').innerHTML='<thead><tr><th>Base de diseño</th><th class="n">Valor</th><th>Unidad</th><th>Nota</th></tr></thead><tbody>'+MPAR.map(inp).join('')+'</tbody>';
  $('#mtBase').innerHTML=kp('Pasteurizadora de diseño',fmt(V('expPast'))+' L/h',`hoy ${fmt(V('f_past'))} L/h`)+kp('Producción de diseño',fmt(k.ptMes,1)+' t/mes',`hoy ${fmt(RF.k.ptMes,1)} t/mes`)+kp('Huevo a mover',fmt(k.shellDia)+' kg/día',`${fmt(k.palDia,1)} pallets por día`)+kp('Tanques de diseño',`${act.length+V('tkExtraC')} + ${act.length+V('tkExtraP')}`,'crudos + terminados, con reserva');
  $('#mtArea').innerHTML='<thead><tr><th>Área</th><th class="n">Necesita (m²)</th><th>Cómo se calcula</th><th class="n">Mejor alternativa (m²)</th><th class="n">Propuesta (m²)</th></tr></thead><tbody>'+DP.map(d=>`<tr><td><b>${d.n}</b></td><td class="n">${fmt(req[d.id],1)}</td><td class="note">${how[d.id]}</td><td class="n">${best?fmt(best.A[d.id].a,1):'—'}</td><td class="n" style="color:${P[d.id].a<req[d.id]?'var(--bad)':'inherit'}">${fmt(P[d.id].a,1)}</td></tr>`).join('')+'</tbody>';
- let m='<thead><tr><th></th>'+DP.map(d=>`<th style="text-align:center">${d.s}</th>`).join('')+'</tr></thead><tbody>';
- DP.forEach((a,i)=>{m+=`<tr><td><b>${a.s}</b></td>`;DP.forEach((b,j)=>{if(j<=i){m+='<td style="background:#EEF2F4"></td>';return;}const r=relOf(a.id,b.id);m+=`<td style="text-align:center;padding:3px"><select data-rel="${a.id}|${b.id}" title="${relWhy(a.id,b.id)}" aria-label="Relación ${a.s} con ${b.s}" style="min-height:30px;padding:2px 4px;font-weight:700;color:${r==='U'?'#7A8792':'#fff'};background:${r==='U'?'#fff':RCOL[r]}">${['A','E','I','O','U','X'].map(x=>`<option${x===r?' selected':''}>${x}</option>`).join('')}</select></td>`;});m+='</tr>';});
+ let m='<thead><tr><th></th>'+DPF.map(d=>`<th style="text-align:center">${d.s}</th>`).join('')+'</tr></thead><tbody>';
+ DPF.forEach((a,i)=>{m+=`<tr><td><b>${a.s}</b></td>`;DPF.forEach((b,j)=>{if(j<=i){m+='<td style="background:#EEF2F4"></td>';return;}const r=relOf(a.id,b.id);m+=`<td style="text-align:center;padding:3px"><select data-rel="${a.id}|${b.id}" title="${relWhy(a.id,b.id)}" aria-label="Relación ${a.s} con ${b.s}" style="min-height:30px;padding:2px 4px;font-weight:700;color:${r==='U'?'#7A8792':'#fff'};background:${r==='U'?'#fff':RCOL[r]}">${['A','E','I','O','U','X'].map(x=>`<option${x===r?' selected':''}>${x}</option>`).join('')}</select></td>`;});m+='</tr>';});
  $('#mtRel').innerHTML=m+'</tbody>';
  const why=[];for(let i=0;i<DP.length;i++)for(let j=i+1;j<DP.length;j++){const r=relOf(DP[i].id,DP[j].id);if(r==='A'||r==='X')why.push([r,DP[i].s+' – '+DP[j].s,relWhy(DP[i].id,DP[j].id)||'Definida a mano']);}
  $('#mtWhy').innerHTML='<thead><tr><th>Relación</th><th>Par de áreas</th><th>Motivo</th><th>Efecto en la optimización</th></tr></thead><tbody>'+why.map(w=>`<tr><td><span class="chip" style="color:#fff;background:${RCOL[w[0]]};border-color:${RCOL[w[0]]}">${w[0]}</span></td><td>${w[1]}</td><td>${w[2]}</td><td>${w[0]==='A'?(needA?'Obligatoria: deben compartir pared':'Prioridad: se ordena por cantidad cumplida'):'No pueden compartir pared'}</td></tr>`).join('')+'</tbody>';

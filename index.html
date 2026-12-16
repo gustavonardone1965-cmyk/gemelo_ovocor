@@ -348,7 +348,7 @@ const DN=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
 const ST={D:['Documentado','d'],R:['Relevado · validar','r'],C:['Calculado','c'],F:['Futuro · validar','f'],S:['Supuesto de simulación','s'],W:['Web OVOCOR','d'],V:['Validado OVOCOR','d']};
 const P=(id,g,sc,l,v,u,s,src,o)=>({id,g,sc,l,v,d:v,u,s,src,...(o||{})});
 const PAR=[
-P('dens','Conversión','Ambos','Densidad del huevo líquido',1.032,'kg/L','R','Relevamiento 12/11',{step:.001}),
+P('dens','Conversión','Ambos','Densidad del huevo líquido',1.032,'kg/L','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 1,032 kg/L',{step:.001}),
 P('mermaMed','Conversión','Ambos','Merma media del huevo (cáscara y pérdidas)',13.5,'% del peso','V','Matriz de validación rev04 de OVOCOR (15/12/2026): merma de cáscara 12–15 % del huevo con cáscara (rendimiento 85–88 %); se toma el centro del rango',{step:.5}),
 P('mermaSig','Conversión','Ambos','Desvío estándar de la merma',0.75,'%','S','Se adopta σ = 0,75 para que ± 2σ cubra el rango 12–15 % validado',{step:.05}),
 P('mermaMin','Conversión','Ambos','Merma mínima del sorteo',12,'%','V','Matriz de validación rev04 de OVOCOR (15/12/2026)',{step:.5}),
@@ -356,7 +356,7 @@ P('mermaMax','Conversión','Ambos','Merma máxima del sorteo',15,'%','V','Matriz
 P('kgPal','Recepción','Ambos','Huevo por pallet',600,'kg','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 625 kg de huevo con maples; restando 1 kg de maple por cajón queda ≈ 600 kg de huevo.'),
 P('kgVar','Recepción','Ambos','Variación del peso de huevo por pallet (±)',20,'kg','R','Dato aportado 19/11: según el peso del huevo recibido; no incluye la tara del pallet (tara 15 a 25 kg según la matriz rev04)'),
 P('cajPal','Recepción','Ambos','Cajones por pallet',25,'cajones','V','Matriz de validación rev04 de OVOCOR (15/12/2026)'),
-P('huevosCaj','Recepción','Ambos','Huevos por cajón',360,'huevos','S','Cajón de 30 docenas; confirmar. Con 600 kg por pallet y 25 cajones salen 24 kg por cajón (≈ 67 g por huevo con cáscara); la matriz rev04 informa 22–23 kg netos por cajón (≈ 61–64 g por huevo). Fija los huevos por hora que se comparan con la capacidad del FlexLoader'),
+P('huevosCaj','Recepción','Ambos','Huevos por cajón',360,'huevos','D','Ficha FlexLoader de Sanovo: hasta 48.600 huevos/h equivalen a 135 cajones/h, o sea 360 huevos por cajón (30 docenas). Confirmar que el cajón de OVOCOR es el mismo'),
 P('depMax','Recepción','Ambos','Capacidad del depósito de huevo',45,'pallets','V','Matriz de validación rev04 de OVOCOR (15/12/2026)'),
 P('camMP','Recepción','Ambos','Pallets por camión de huevo',26,'pallets','S','Matriz rev04: 2 chasis con acoplado por semana y 2–3 semis por semana, de 16 a 24 t. Con ≈ 625 kg brutos por pallet, 16 t son ≈ 26 pallets y 24 t ≈ 38 pallets. Confirmar el camión típico'),
 P('descMin','Recepción','Ambos','Tiempo de descarga y pesaje',2,'min/pallet','S','Sin dato (pendiente en la matriz rev04): cronometrar báscula, descarga, traslado y espera'),
@@ -387,17 +387,17 @@ P('flMax','Quebradora Sanovo','Futuro','FlexLoader 5-6 · capacidad máxima',396
 P('qMax','Quebradora Sanovo','Futuro','OptiBreaker Basic 6 · capacidad máxima',48600,'huevos/h','D','Validado como dato documental en la matriz rev04. Cotización Sanovo Q-0025206-B (15/04/2026)'),
 P('chwKW','Quebradora Sanovo','Futuro','Agua helada del enfriador de placas HX-201',57,'kW','D','Validado como dato documental en la matriz rev04. Cotización Sanovo Q-0025206-B (15/04/2026): 7.500 L/h a 0,5 °C'),
 P('f_sep','Quebrado','Futuro','Tiempo de quebradora en modo separación',50,'%','S','Mix comercial a definir; el resto es huevo entero'),
-P('f_hQ','Quebrado','Futuro','Horas de quebrado por día',8,'h','S','A definir',{step:.5}),
+P('f_hQ','Quebrado','Futuro','Horas de quebrado por día',8,'h','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 1 turno de 8–12 h, más 3 h de limpieza, carga y otras tareas. La quebradora nueva trabaja en el mismo turno',{step:.5}),
 P('a_past','Pasteurización','Actual','Caudal pasteurizador',1000,'L/h','V','Matriz de validación rev04 de OVOCOR (15/12/2026)'),
 P('a_hP','Pasteurización','Actual','Horas de pasteurización por día',7,'h','V','Matriz de validación rev04 de OVOCOR (15/12/2026): ideal 6–7 h; máximo operativo 8 h',{step:.5}),
 P('pT','Pasteurización','Ambos','Temperatura de pasteurización (consigna del TIC-101)',63,'°C','W','Web ovocor.com.ar (consultada el 06/12/2026): «63 °C durante 240 segundos». Confirmar contra el plan HACCP (PCC) y el registro del pasteurizador',{step:.1}),
 P('pHold','Pasteurización','Ambos','Tiempo de retención a la temperatura de pasteurización',240,'s','W','Web ovocor.com.ar (consultada el 06/12/2026). Con el caudal del pasteurizador fija el volumen del tubo de retención'),
-P('f_past','Pasteurización','Futuro','Caudal pasteurizador',1000,'L/h','F','Se mantiene el actual salvo inversión'),
-P('f_hP','Pasteurización','Futuro','Horas de pasteurización por día',7,'h','S','Igual que hoy',{step:.5}),
+P('f_past','Pasteurización','Futuro','Caudal pasteurizador',1000,'L/h','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 1.000 L/h. A futuro se usa el mismo pasteurizador (restricción 1 de OVOCOR: no mover la pasteurización); un pasteurizador nuevo es sólo una posibilidad'),
+P('f_hP','Pasteurización','Futuro','Horas de pasteurización por día',7,'h','V','Matriz de validación rev04 de OVOCOR (15/12/2026): ideal 6–7 h, máximo operativo 8 h. Es el mismo pasteurizador de hoy',{step:.5}),
 P('f_cambio','Pasteurización','Futuro','Cambio de producto (enjuague/ajuste)',30,'min','S','Sin dato; depende de la ficha HACCP de cada producto'),
 P('f_crudoC','Pasteurización','Futuro','Clara vendida cruda (sin pasteurizar)',0,'%','S','Matriz rev04: posible con la máquina nueva, sólo a granel (todo lo envasado tiene que ser pasteurizado). El porcentaje es decisión comercial: con 0 no se activa'),
 P('f_crudoY','Pasteurización','Futuro','Yema vendida cruda (sin pasteurizar)',0,'%','S','Matriz rev04: posible, pero lo ideal es que la yema vaya pasteurizada. Sólo a granel'),
-P('a_tkC','Tanques','Actual','Tanque de crudo',2000,'L','S','Matriz rev04: el pasteurizador tiene un tanque de 2.000 L; se toma como pulmón de crudo antes del pasteurizador. Confirmar su función'),
+P('a_tkC','Tanques','Actual','Tanque de crudo',2000,'L','V','Matriz de validación rev04 de OVOCOR (15/12/2026): el pasteurizador tiene un tanque de 2.000 L. El volumen está validado; que funcione como pulmón de crudo antes del pasteurizador es la lectura del gemelo y hay que confirmarla'),
 P('a_tkP','Tanques','Actual','Tanques de producto terminado (granel)',20000,'L','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 2 tanques de 6.000 L y 1 de 8.000 L (las 20 t informadas)'),
 P('a_pul','Tanques','Ambos','Pulmón de envasado (tanque intermedio)',1000,'L','V','Matriz de validación rev04 de OVOCOR (15/12/2026): el pasteurizador descarga en un tanque intermedio de 1.000 L que alimenta la envasadora; los bins se llenan directo a la salida del pasteurizador. A futuro se supone el mismo tanque compartido por los tres productos'),
 P('f_auto','Tanques','Futuro','Dimensionar tanques automáticamente',1,'','S','El gemelo propone volúmenes (pico simulado + 15 %)',{opts:[[1,'Sí'],[0,'No, usar valores']]}),
@@ -414,7 +414,7 @@ P('bibKgC','Despacho','Ambos','Bag in Box · formato grande',20,'kg','W','Web ov
 P('bibShA','Despacho','Ambos','Bag in Box de 5 kg dentro del Bag in Box',0,'% de los kg','S','Reparto entre formatos sin dato. Con 0 % en 5 y 10 kg, todo se cuenta en cajas de 20 kg (como el modelo anterior)'),
 P('bibShB','Despacho','Ambos','Bag in Box de 10 kg dentro del Bag in Box',0,'% de los kg','S','Reparto entre formatos sin dato. Si 5 kg + 10 kg superan 100 %, se recorta el de 10 kg; el resto es 20 kg'),
 P('envKgH','Despacho','Ambos','Velocidad de envasado',500,'kg/h','V','Matriz de validación rev04 de OVOCOR (15/12/2026)'),
-P('hEnv','Despacho','Ambos','Horas disponibles de envasado',8,'h','S','A confirmar'),
+P('hEnv','Despacho','Ambos','Horas disponibles de envasado',8,'h','V','Matriz de validación rev04 de OVOCOR (15/12/2026): 1 turno de 8–12 h. La envasadora trabaja en el mismo turno'),
 P('envCambio','Despacho','Futuro','Limpieza de la envasadora entre productos',0,'min','V','Matriz de validación rev04 de OVOCOR (15/12/2026): «no es necesaria; 10 o 20 es igual». Confirmar que vale también al pasar de entero a yema o clara'),
 P('palBid','Despacho','Ambos','Carga por pallet de Bag in Box',800,'kg','S','La web informa Bag in Box (sachet dentro de caja) de 5, 10 y 20 kg. Confirmar el armado del pallet'),
 P('cfgVW','Despacho','Ambos','Cómo viaja el producto envasado en el reparto refrigerado','pal','','S','El gemelo cuenta pallets en cámara y en el VW. La web dice que el envasado viaja en canastos plásticos a menos de 4 °C. Con canastos, el conteo sigue en pallets equivalentes (800 kg de Bag in Box o un bin)',{opts:[['pal','Pallets'],['can','Canastos plásticos'],['amb','Pallets y canastos']]}),
@@ -465,7 +465,7 @@ P('ptIni','Vencimientos y variabilidad','Ambos','Terminado en cada tanque al ini
 P('cp','Frío','Ambos','Calor específico del huevo líquido',3.3,'kJ/kg·K','S','Referencia bibliográfica',{step:.1}),
 P('tIn','Frío','Ambos','Temperatura del líquido a la salida de quebrado',25,'°C','D','Condición de diseño del enfriador Sanovo: entrada +25 °C, salida < 4 °C (Cotización Sanovo Q-0025206-B, validada en la matriz rev04 como dato documental). Medir la real'),
 P('tOut','Frío','Ambos','Temperatura objetivo de enfriamiento',4,'°C','V','Matriz de validación rev04 de OVOCOR (15/12/2026): objetivo de 2 hasta 4 °C'),
-P('tPT','Frío','Ambos','Temperatura máxima del producto terminado (salida del pasteurizador, cámara y reparto)',4,'°C','W','Web ovocor.com.ar (consultada el 06/12/2026): después de pasteurizar se baja a menos de 4 °C; se almacena y se traslada a menos de 4 °C',{step:.5}),
+P('tPT','Frío','Ambos','Temperatura máxima del producto terminado (salida del pasteurizador, cámara y reparto)',4,'°C','V','Matriz de validación rev04 de OVOCOR (15/12/2026): conservación del producto terminado con objetivo de 2 a 4 °C. La web también dice menos de 4 °C',{step:.5}),
 P('palM2','Layout','Ambos','Superficie por pallet',1.2,'m²','S','Pallet 1,0 × 1,2 m',{step:.1}),
 P('fPas','Layout','Ambos','Factor de pasillos y maniobra',1.8,'×','S','Con autoelevador en piso',{step:.1}),
 P('expPast','Método de layout','Futuro','Caudal de la pasteurizadora nueva para dimensionar',2500,'L/h','S','Igual al caudal de huevo entero de la OptiBreaker; ajustar al equipo que se cotice'),
@@ -473,11 +473,11 @@ P('tkExtraC','Método de layout','Futuro','Tanques crudos adicionales de reserva
 P('tkExtraP','Método de layout','Futuro','Tanques terminados adicionales de reserva',1,'tanques','S','Perspectiva de agregar tanques; a definir'),
 P('aQueb','Método de layout','Futuro','Superficie de la sala de quebrado',50,'m²','S','Cargador + OptiBreaker; confirmar con la ficha técnica'),
 P('aPast','Método de layout','Futuro','Superficie de pasteurización',30,'m²','S','Pasteurizadora nueva y homogeneizador; confirmar con el proveedor'),
-P('aEnv','Método de layout','Futuro','Superficie de envasado',28,'m²','S','Sala actual: 6,00 × 4,60 = 27,6 m² (plano validado)'),
-P('aCam','Método de layout','Futuro','Superficie de cámara de frío',28,'m²','S','Cámara actual: 6,55 × 4,60 = 30,1 m² (plano validado)'),
-P('aIns','Método de layout','Futuro','Superficie de insumos de envase',22,'m²','S','Depósito actual: 6,40 × 4,60 = 29,4 m² (plano validado)'),
+P('aEnv','Método de layout','Futuro','Superficie de envasado',27.6,'m²','D','Sala de envasado del plano validado: 6,00 × 4,60 = 27,6 m². La base de diseño mantiene la superficie actual'),
+P('aCam','Método de layout','Futuro','Superficie de cámara de frío',30.1,'m²','D','Cámara frigorífica del plano validado: 6,55 × 4,60 = 30,1 m². La base de diseño mantiene la superficie actual'),
+P('aIns','Método de layout','Futuro','Superficie de insumos de envase',29.4,'m²','D','Depósito de insumos del plano validado: 6,40 × 4,60 = 29,4 m². La base de diseño mantiene la superficie actual'),
 P('aCasc','Método de layout','Futuro','Superficie de sala de cáscara',12,'m²','S','Centrífuga y tolva; a definir'),
-P('aMap','Método de layout','Futuro','Superficie de maples y no conforme',14,'m²','S','Sala actual: 2,85 × 4,87 = 13,9 m² (plano validado)'),
+P('aMap','Método de layout','Futuro','Superficie de maples y no conforme',13.9,'m²','D','Sala de maples y productos de desecho del plano validado: 2,85 × 4,87 = 13,9 m². La base de diseño mantiene la superficie actual'),
 P('nivRack','Método de layout','Futuro','Niveles de rack en el depósito de huevo',2,'niveles','S','Verificar altura libre y carga de piso'),
 P('exigA','Método de layout','Futuro','Relaciones A (misma sala o pared con puerta)',0,'','S','Prioridad: se ordena primero por cantidad de A cumplidas. Obligatoria: descarta toda alternativa que no cumpla alguna A',{opts:[[0,'Prioridad en el orden'],[1,'Obligatoria']]}),
 P('exigH','Método de layout','Futuro','Zona de alta higiene contigua (pasteurización, tanques terminados y envasado)',0,'','S','Prioridad: va primero en el orden. Obligatoria: descarta las alternativas con la zona partida',{opts:[[0,'Prioridad en el orden'],[1,'Obligatoria']]}),
@@ -492,8 +492,8 @@ P('cobObj','Layout','Ambos','Cobertura objetivo de huevo en depósito',2,'días'
 ];
 const KEY='ovocor_gd_hmi_v1';
 /* Revisión de datos 4 (15/12/2026, matriz rev04 y plano validado): un valor grabado igual al valor por defecto anterior se reemplaza por el nuevo */
-const DREV=5,MIG={binShare:70,mermaMed:15,mermaSig:1,mermaMin:13,mermaMax:17,kgPal:750,cajPal:30,hLibre:4.9,vanoA:0,vanoH:0,a_tkC:5000,a_tkP:14380,envCambio:20,vuPT:0,aFil:30.9};
-const migV=(vals,rev)=>{if(rev>=DREV)return vals;const o={...vals};const MR={binShare:5};Object.keys(MIG).forEach(k=>{if(o[k]!==undefined&&+o[k]===MIG[k]&&rev<(MR[k]||4))delete o[k];});return o;};
+const DREV=6,MIG={binShare:70,aEnv:28,aCam:28,aIns:22,aMap:14,mermaMed:15,mermaSig:1,mermaMin:13,mermaMax:17,kgPal:750,cajPal:30,hLibre:4.9,vanoA:0,vanoH:0,a_tkC:5000,a_tkP:14380,envCambio:20,vuPT:0,aFil:30.9};
+const migV=(vals,rev)=>{if(rev>=DREV)return vals;const o={...vals};const MR={binShare:5,aEnv:6,aCam:6,aIns:6,aMap:6};Object.keys(MIG).forEach(k=>{if(o[k]!==undefined&&+o[k]===MIG[k]&&rev<(MR[k]||4))delete o[k];});return o;};
 try{const sv0=JSON.parse(localStorage.getItem(KEY)||'{}'),mt=JSON.parse(localStorage.getItem(KEY+'_meta')||'{}'),sv=migV(sv0,+mt.dv||0);PAR.forEach(p=>{if(sv[p.id]!==undefined)p.v=sv[p.id];});}catch(e){}
 const V=id=>{const p=PAR.find(x=>x.id===id);if(p.opts&&typeof p.d==='string')return p.v;let v=+p.v;if(!Number.isFinite(v))v=+p.d;if(v<0)v=0;if(typeof p.u==='string'&&p.u.charAt(0)==='%'&&v>100)v=100;return v;};
 const CARD=['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'];
@@ -1109,7 +1109,7 @@ function ltrend(sel,f,mx,lim){
  [[RA,'#5F7F99'],[RF,'#D9A400']].forEach(([r,col])=>{let d='';for(let j=i0;j<n;j++)d+=(j===i0?'M':'L')+x(j).toFixed(1)+' '+y(f(r.H[j])).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/>`;});
  svg.innerHTML=s;
 }
-const ROOMS=[['Sala de recepción de huevo entero (depósito MP)',8.25,9.47],['Salón de pasteurización (incluye la banda de quebrado, sin muro)',8.70,14.82],['Banda de quebrado (abierta al salón de pasteurización)',7.40,4.83],['Transferencia',5.25,4.87],['Sala de expedición',2.85,4.83],['Sala de maples y productos de desecho',2.85,4.87],['Paso sanitario (ancho)',2.00,null],['Depósito de insumos',6.40,4.60],['Sala de envasado',6.00,4.60],['Cámara frigorífica',6.55,4.60],['Oficina SENASA',2.85,4.50],['Laboratorio',2.85,4.50],['Oficina de calidad e inocuidad',2.70,4.50],['Área de carga cubierta (lado del ingreso vehicular)',7.93,17.13],['Área de carga y descarga de huevo (frente de camiones)',4.50,14.93]];
+const ROOMS=[['Sala de recepción de huevo entero (depósito MP)',8.25,9.47],['Salón de pasteurización (incluye la banda de quebrado, sin muro)',8.70,14.82],['Banda de quebrado (abierta al salón de pasteurización)',7.40,4.83],['Transferencia',5.25,4.87],['Sala de expedición',2.85,4.83],['Sala de maples y productos de desecho',2.85,4.87],['Paso sanitario (ancho)',2.00,null],['Depósito de insumos',6.40,4.60],['Sala de envasado',6.00,4.60],['Cámara frigorífica',6.55,4.60],['Oficina SENASA',2.85,4.50],['Laboratorio',2.85,4.50],['Oficina de calidad e inocuidad',2.70,4.50],['Área de carga cubierta (lado del ingreso vehicular)',7.93,17.13],['Área de carga y descarga de huevo (frente de camiones)',4.50,14.93],['Sala de máquinas (edificio aparte, puerta P1 de 2,00 × 2,05 m)',5.10,10.10]];
 function layout(){
  const a=RA.k,f=RF.k,cA=RA.c,cF=RF.c,pm=V('palM2'),fp=V('fPas'),co=V('cobObj');
  const posA=Math.ceil(a.palDia*co+cA.camMP),posF=Math.ceil(f.palDia*co+cF.camMP),rec=8.25*9.47;
@@ -1416,11 +1416,11 @@ function layTables(){
   ['Personal por zona','Ingreso y vestimenta diferenciados para zona limpia y zona sucia','Un paso común','Filtro con dos salidas'],
   ['Lugar para crecer','Reserva en el sentido del flujo','Sin reserva',freeTx]];
  $('#tPrin').innerHTML='<thead><tr><th>Principio</th><th>Práctica de referencia</th><th>Layout inicial</th><th>'+LN+'</th></tr></thead><tbody>'+pr.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:var(--fut)">${r[3]}</td></tr>`).join('')+'</tbody>';
- const vl=[['w','Puertas de hoy entre áreas con relación X','La planilla de aberturas del plano validado da medidas y cantidades (P1 a P10, PC1 a PC3), pero no dice qué puerta comunica cada par de salas. En el escenario 1 se supone que una puerta entre dos áreas X se puede clausurar o no usar (cuestionario 17.1).'],
+ const vl=[['w','Puertas de hoy entre áreas con relación X','La planta general validada ubica cada puerta: insumos y envasado abren al salón de pasteurización y quebrado (P3 y PC2), envasado a cámara (P3), cámara a expedición (P3), expedición a maples (PC2), transferencia a recepción (PC3) y al paso sanitario (PC2), y el paso sanitario al salón (P2). Entre maples y transferencia hay una abertura plegadiza sin código en la planilla. En el escenario 1 cada alternativa informa qué puertas existentes comunican áreas X y hay que clausurar; en el escenario 2 las puertas se proyectan de nuevo.'],
   ['b','Restricciones de OVOCOR (matriz rev04)','1) No mover la pasteurización. 2) Intentar no mover la planta. 3) Tratar de no mover los tanques de terminado: se pueden mover, pero hay que mover agua helada y servicios. El gemelo deja el pasteurizador fijo en todas las alternativas; las otras dos se informan como preferencia.'],
   ['w','Tanques crudos junto a los de terminado','OVOCOR pide verificar con la normativa SENASA si los tanques de crudo pueden estar en la misma sala que los de terminado. Hasta confirmar, el gemelo los ubica en salas distintas (relación X entre crudos y envasado).'],
   ['w','Plano de implantación de la OptiBreaker','Largo con cargador, desapilador y mesa de rodillos, salidas de producto y cáscara, servicios. Define si la sala de quebrado de '+fmt(X.que.a)+' m² alcanza (cuestionario 17.4).'],
-  ['w','Estructura y servicios del plano','El plano validado da muros, columnas y cielorraso (≈ 4,95 m a escala), pero no pendientes de piso, carga admisible, desagües ni lugar del CIP (no figura). Condicionan paredes nuevas y puertas a los frentes.'],
+  ['w','Estructura y servicios del plano','El plano validado da muros, columnas, cielorraso (≈ 4,95 m a escala) y las plantas de desagües cloacales y pluviales y de electricidad, pero no pendientes de piso, carga admisible ni lugar del CIP. Las bocas de desagüe y cámaras de inspección existentes condicionan dónde conviene poner las áreas húmedas.'],
   ['w','Superficies, terreno y costo de obra','Superficie real que necesita cada área, terreno disponible para ampliar y costo por metro de pared y por m² de ampliación: sin el costo no se puede comparar el escenario 1 con el 2 en pesos (cuestionario 17.4 a 17.6).'],
   ['w','Dotación por puesto','Con las personas por turno en cada área el recorrido del personal se puede ponderar; hoy se mide en metros sin ponderar (cuestionario 17.7).'],
   ['i','Planta de secado (sólo aviso)','Galaxie 5240 cotizada: necesita 7,50 × 9,00 m y 12,50 m de alto, más que el cielorraso de la nave. Queda fuera del layout hasta que se defina el alcance.'],
@@ -1760,6 +1760,11 @@ function genLayout(A){
    Reglas que se mantienen: superficie de cada área, fachadas de camión (patio sucio a la derecha del plano, frente limpio arriba o a la izquierda),
    ingreso de personal abajo o junto a las oficinas, relaciones X, sala de quebrado con lugar para la OptiBreaker y oficinas existentes. */
 const FIL={id:'fil',n:'Filtro sanitario y circulación de personal',s:'Filtro',z:'p',fac:'S'};
+/* Puertas interiores de la planta general validada (31/07/2026), entre módulos del edificio ('F' = paso sanitario).
+   Ventanas fijas (VF) y puertas al exterior no comunican áreas entre sí y no se cuentan. */
+const DOORS=[[0,3,'P3','insumos y salón de pasteurización'],[1,4,'PC2','envasado y salón'],[1,2,'P3','envasado y cámara'],[2,6,'P3','cámara y expedición'],[6,10,'PC2','expedición y maples'],[9,11,'PC3','transferencia y recepción'],[9,'F','PC2','transferencia y paso sanitario'],[4,'F','P2','paso sanitario y salón'],[10,9,'abertura plegadiza sin código','maples y transferencia']];
+function doorsX(A){if(!A||A.__free)return null;const at=m=>m==='F'?['fil']:DP.filter(d=>A[d.id]&&A[d.id].bl&&A[d.id].bl.includes(m)).map(d=>d.id),nm=id=>DPF.find(d=>d.id===id).s.toLowerCase(),o=[];
+ DOORS.forEach(([m1,m2,c,r])=>{at(m1).forEach(a=>at(m2).forEach(b=>{if(a!==b&&relOf(a,b)==='X')o.push(`${c} (hoy entre ${r}), que quedaría entre ${nm(a)} y ${nm(b)}`);}));});return o;}
 const DPF=DP.concat([FIL]);
 const OFFR={x:0,y:GOY,w:GOX,h:GH-GOY};
 const G5=v=>Math.round(v*20)/20;
@@ -1939,6 +1944,7 @@ function whyOpt(k,V2){const J=V2.J,x=keyOfL(k),pt={slp:'opt',opt:'slp',fs:'fq',f
  if(k===V2.b){const ot=SCN[k]===1?V2.s2:V2.s1;if(ot&&J[ot]){const w=beatWhy(J[k],J[ot]);L.push(w?`Es además el óptimo general: frente al óptimo del otro escenario (${nmS(ot)}) ${w}.`:`Es el óptimo general, empatado con el del otro escenario (${nmS(ot)}).`);}}
  L.push(src==='fix'?'Es lo mejor posible sin tocar paredes: se probaron todas las combinaciones de salas.':src==='grid'?'Dentro de la grilla de módulos es lo mejor posible: se probaron todas las combinaciones.':'Sale de la búsqueda por bandas, muy buena pero sin garantía de ser el mejor absoluto: «Optimizar a fondo» puede mejorarla.');
  L.push(o&&(o.demM||o.neuM||o.ampM2)?`Obra necesaria: ${fmt(o.demM,1)} m de pared a demoler y ${fmt(o.neuM,1)} m de pared nueva${o.ampM2?`, más ${fmt(o.ampM2)} m² de ampliación`:''}.`:'No necesita obra de paredes.');
+ {const dx=doorsX(asgOf(k));if(dx&&dx.length)L.push(`Para cumplir la regla X hay que clausurar ${dx.length===1?'una puerta existente':dx.length+' puertas existentes'} del plano validado: ${dx.join('; ')}.`);else if(dx)L.push('Ninguna puerta existente del plano validado comunica áreas con relación X.');}
  return L;}
 function optCard(k,V2){if(!k)return '';const x=keyOfL(k),j=V2.J[k],gen=k===V2.b;
  return `<div style="border:3px solid #1B8E3A;border-radius:8px;padding:10px 12px;background:#F2FAF4"><div style="font-weight:700;color:#1B8E3A;font-size:13px;letter-spacing:.02em">★ ${optTag(k,V2).toUpperCase()}</div>
@@ -2015,6 +2021,7 @@ const K=['slp','opt','fs','fq','ide'].filter(k=>LAY[k]&&asgOf(k)),M=Object.fromE
   ['OptiBreaker Basic 6 entra en la sala de quebrado con circulación','',k=>qFitK(k).ok?1:0,'max',v=>v?'sí':'no',1],
   ['Largo libre en la sala para cargador, desapilador y mesa de rodillos','m',k=>qFitK(k).free,'max',v=>fmt(v,1),1],
   ['Reserva libre para crecer','m²',k=>free(asgOf(k)),'max',v=>fmt(v)],
+  ['Puertas existentes a clausurar (comunican áreas X)','',k=>{const d=doorsX(asgOf(k));return d?d.length:NaN;},'min',v=>Number.isFinite(v)?fmt(v):'—'],
   ['Paredes a demoler','m',k=>ob(k)?ob(k).demM:NaN,'min',v=>Number.isFinite(v)?fmt(v,1):'—'],
   ['Paredes nuevas','m',k=>ob(k)?ob(k).neuM:NaN,'min',v=>Number.isFinite(v)?fmt(v,1):'—'],
   ['Ampliación de la nave','m²',k=>ob(k)?ob(k).ampM2:NaN,'min',v=>Number.isFinite(v)?fmt(v):'—'],
